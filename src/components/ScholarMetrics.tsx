@@ -76,14 +76,14 @@ const BAR_COLORS = ["#3b82f6", "#2563eb", "#0891b2", "#60a5fa"];
 
 export const ScholarMetrics = ({
   publications = 13,
-  citations = 224,
-  hIndex = 9,
-  i10Index = 9,
+  citations = 239,
+  hIndex = 10,
+  i10Index = 10,
   byYear = [
     { year: 2023, citations: 22 },
     { year: 2024, citations: 61 },
     { year: 2025, citations: 97 },
-    { year: 2026, citations: 38 },
+    { year: 2026, citations: 50 },
   ],
   scholarUrl = "https://scholar.google.com/citations?user=ZtjgHeMAAAAJ&hl=en",
 }: ScholarMetricsProps) => {
