@@ -75,7 +75,7 @@ const CustomTooltip = ({ active, payload }: any) => {
 const BAR_COLORS = ["#3b82f6", "#2563eb", "#0891b2", "#60a5fa"];
 
 export const ScholarMetrics = ({
-  publications = 13,
+  publications = 14,
   citations = 239,
   hIndex = 10,
   i10Index = 10,
