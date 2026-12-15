@@ -414,55 +414,41 @@ export const AcademicTimeline = () => {
   return (
     <section
       id="timeline"
-      className="bg-gradient-to-br from-white via-blue-50/30 to-white px-4 sm:px-6 py-12 sm:py-16 relative font-[Roboto,sans-serif] overflow-hidden isolate"
+      className="px-4 sm:px-6 py-12 sm:py-16 relative font-[Roboto,sans-serif] overflow-hidden isolate"
+      style={{ background: "#0a0a0f" }}
     >
       {/* Background motifs */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: "radial-gradient(circle, #cbd5e1 1px, transparent 1px)",
+            backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
-            opacity: 0.25,
           }}
         />
-        <svg className="absolute top-8 right-8 w-72 h-72 opacity-[0.04]" viewBox="0 0 200 200">
-          {[40, 100, 160].map((x, i) =>
-            [40, 100, 160].map((y, j) => <circle key={`${i}-${j}`} cx={x} cy={y} r="5" fill="#1d4ed8" />)
-          )}
-          {[40, 100, 160].map((x, i) =>
-            [40, 100, 160].map((y, j) => j < 2 && (
-              <line key={`l-${i}-${j}`} x1={x} y1={y} x2={x} y2={y + 60} stroke="#1d4ed8" strokeWidth="1" />
-            ))
-          )}
-          {[40, 100].map((x, i) =>
-            [40, 100, 160].map((y, j) => (
-              <line key={`h-${i}-${j}`} x1={x} y1={y} x2={x + 60} y2={y} stroke="#0891b2" strokeWidth="1" />
-            ))
-          )}
-        </svg>
-        <svg className="absolute bottom-12 left-8 w-48 h-48 opacity-[0.04]" viewBox="0 0 120 80">
-          {[10, 22, 38, 54, 65, 72].map((h, i) => (
-            <rect key={i} x={i * 18 + 4} y={80 - h} width="12" height={h} fill="#1d4ed8" rx="2" />
-          ))}
-        </svg>
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "radial-gradient(ellipse at 80% 20%, rgba(99,102,241,0.08) 0%, transparent 50%)",
+          }}
+        />
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-10 sm:mb-14 animate-fade-in">
           <div className="flex items-center justify-center gap-2 mb-3">
-            <span className="inline-block h-1 w-10 rounded-full" style={{ background: "linear-gradient(to right, #1d4ed8, #0891b2)" }} />
-            <span className="text-[11px] font-bold text-blue-700 uppercase tracking-widest">Career</span>
-            <span className="inline-block h-1 w-10 rounded-full" style={{ background: "linear-gradient(to left, #1d4ed8, #0891b2)" }} />
+            <span className="inline-block h-px w-8 rounded-full" style={{ background: "linear-gradient(to right, #6366f1, #0ea5e9)" }} />
+            <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#818cf8" }}>Career</span>
+            <span className="inline-block h-px w-8 rounded-full" style={{ background: "linear-gradient(to left, #6366f1, #0ea5e9)" }} />
           </div>
           <h2
             style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}
-            className="font-black text-slate-900 tracking-tight leading-tight mb-3"
+            className="font-black tracking-tight leading-tight mb-3 text-white"
           >
             The journey behind the data
           </h2>
-          <p className="text-[15px] text-slate-500 max-w-2xl mx-auto">
+          <p className="text-[15px] max-w-2xl mx-auto" style={{ color: "rgba(255,255,255,0.45)" }}>
             From scholarship to research to the classroom — building the skills to turn data into patterns, insight, and better decisions.
           </p>
         </div>
@@ -479,50 +465,46 @@ export const AcademicTimeline = () => {
                 <button
                   key={event.id}
                   onClick={() => setSelected(event)}
-                  className={`w-full flex items-start gap-3 px-4 py-3.5 rounded-xl text-left transition-all duration-200 group ${
-                    active
-                      ? "bg-slate-800 shadow-md"
-                      : "bg-white border border-slate-100 hover:border-slate-200 hover:shadow-sm"
-                  }`}
+                  className="w-full flex items-start gap-3 px-4 py-3.5 rounded-xl text-left transition-all duration-200 group"
+                  style={{
+                    background: active ? "rgba(99,102,241,0.12)" : "rgba(255,255,255,0.03)",
+                    border: active ? "1px solid rgba(99,102,241,0.35)" : "1px solid rgba(255,255,255,0.07)",
+                  }}
                   aria-label={`Select ${event.title}`}
                 >
                   {/* dot / icon */}
                   <div
-                    className={`mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                      active
-                        ? edu
-                          ? "bg-blue-500/20"
-                          : "bg-amber-400/20"
-                        : edu
-                        ? "bg-blue-50"
-                        : "bg-amber-50"
-                    }`}
+                    className="mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                    style={{
+                      background: active
+                        ? edu ? "rgba(99,102,241,0.2)" : "rgba(251,191,36,0.15)"
+                        : edu ? "rgba(99,102,241,0.08)" : "rgba(251,191,36,0.08)",
+                    }}
                   >
                     {edu
-                      ? <GraduationCap className={`w-4 h-4 ${active ? "text-blue-300" : "text-blue-500"}`} />
-                      : <Briefcase className={`w-4 h-4 ${active ? "text-amber-300" : "text-amber-500"}`} />
+                      ? <GraduationCap className="w-4 h-4" style={{ color: active ? "#818cf8" : "#6366f1" }} />
+                      : <Briefcase className="w-4 h-4" style={{ color: active ? "#fbbf24" : "#f59e0b" }} />
                     }
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <p className={`text-[11px] font-semibold mb-0.5 ${active ? "text-slate-400" : "text-slate-400"}`}>
+                    <p className="text-[11px] font-semibold mb-0.5" style={{ color: "rgba(255,255,255,0.35)" }}>
                       {event.startDate} – {event.endDate}
                       {event.ranking && (
-                        <span className={`ml-1.5 ${active ? "text-amber-300" : "text-amber-500"}`}>· {event.ranking}</span>
+                        <span className="ml-1.5" style={{ color: "#f59e0b" }}>· {event.ranking}</span>
                       )}
                     </p>
-                    <p className={`text-sm font-bold leading-snug ${active ? "text-white" : "text-slate-800"}`}>
+                    <p className="text-sm font-bold leading-snug" style={{ color: active ? "#fff" : "rgba(255,255,255,0.75)" }}>
                       {event.title}
                     </p>
-                    <p className={`text-xs truncate mt-0.5 ${active ? "text-slate-400" : "text-slate-500"}`}>
+                    <p className="text-xs truncate mt-0.5" style={{ color: "rgba(255,255,255,0.35)" }}>
                       {event.institution}
                     </p>
                   </div>
 
                   <ChevronRight
-                    className={`w-4 h-4 flex-shrink-0 mt-1 transition-opacity ${
-                      active ? "text-slate-400 opacity-100" : "text-slate-300 opacity-0 group-hover:opacity-100"
-                    }`}
+                    className="w-4 h-4 flex-shrink-0 mt-1 transition-opacity"
+                    style={{ color: "rgba(255,255,255,0.3)", opacity: active ? 1 : 0 }}
                   />
                 </button>
               );
@@ -530,14 +512,21 @@ export const AcademicTimeline = () => {
           </div>
 
           {/* ── Right: detail panel ── */}
-          <div className="flex-1 bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+          <div
+            className="flex-1 rounded-2xl overflow-hidden"
+            style={{
+              background: "rgba(255,255,255,0.03)",
+              border: "1px solid rgba(255,255,255,0.07)",
+            }}
+          >
             {/* Top accent bar */}
             <div
-              className={`h-1 w-full ${
-                isEdu(selected)
-                  ? "bg-gradient-to-r from-blue-600 to-cyan-500"
-                  : "bg-gradient-to-r from-amber-400 to-orange-400"
-              }`}
+              className="h-px w-full"
+              style={{
+                background: isEdu(selected)
+                  ? "linear-gradient(to right, #6366f1, #0ea5e9, transparent)"
+                  : "linear-gradient(to right, #f59e0b, #fbbf24, transparent)",
+              }}
             />
 
             <div className="p-6 sm:p-8">
@@ -545,34 +534,40 @@ export const AcademicTimeline = () => {
               <div className="flex items-start justify-between gap-4 mb-5">
                 <div>
                   <div className="flex items-center gap-2 mb-2 flex-wrap">
-                    <Badge
-                      className={`text-xs font-semibold px-3 py-1 ${
-                        isEdu(selected)
-                          ? "bg-slate-800 text-white"
-                          : "bg-slate-800 text-white"
-                      }`}
+                    <span
+                      className="text-xs font-semibold px-3 py-1 rounded-full"
+                      style={{ background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)" }}
                     >
                       {selected.startDate} – {selected.endDate}
-                    </Badge>
-                    <Badge variant="outline" className="text-xs font-medium">
+                    </span>
+                    <span
+                      className="text-xs font-medium px-3 py-1 rounded-full"
+                      style={{
+                        background: isEdu(selected) ? "rgba(99,102,241,0.12)" : "rgba(245,158,11,0.12)",
+                        color: isEdu(selected) ? "#818cf8" : "#fbbf24",
+                        border: isEdu(selected) ? "1px solid rgba(99,102,241,0.25)" : "1px solid rgba(245,158,11,0.25)",
+                      }}
+                    >
                       {isEdu(selected) ? "Education" : "Work"}
-                    </Badge>
+                    </span>
                     {selected.ranking && (
-                      <Badge className="text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                        <Award className="w-2.5 h-2.5 mr-1 inline-block" />
+                      <span
+                        className="text-[10px] font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1"
+                        style={{ background: "rgba(245,158,11,0.1)", color: "#fbbf24", border: "1px solid rgba(245,158,11,0.2)" }}
+                      >
+                        <Award className="w-2.5 h-2.5" />
                         {selected.ranking}
-                      </Badge>
+                      </span>
                     )}
                   </div>
                   <h3
-                    className={`text-xl sm:text-2xl font-black leading-tight mb-1 ${
-                      isEdu(selected) ? "text-blue-700" : "text-amber-600"
-                    }`}
+                    className="text-xl sm:text-2xl font-black leading-tight mb-1"
+                    style={{ color: isEdu(selected) ? "#818cf8" : "#fbbf24" }}
                   >
                     {selected.title}
                   </h3>
-                  <p className="text-sm text-slate-600 font-medium">{selected.institution}</p>
-                  <p className="text-xs text-slate-400">{selected.location}</p>
+                  <p className="text-sm font-medium" style={{ color: "rgba(255,255,255,0.6)" }}>{selected.institution}</p>
+                  <p className="text-xs" style={{ color: "rgba(255,255,255,0.3)" }}>{selected.location}</p>
                 </div>
                 {selected.logo && (
                   <img
@@ -584,20 +579,22 @@ export const AcademicTimeline = () => {
               </div>
 
               {/* Featured stat card */}
-              <div className="bg-slate-50 rounded-xl p-5 mb-5">
+              <div
+                className="rounded-xl p-5 mb-5"
+                style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}
+              >
                 {selected.featuredStat.stats ? (
                   /* Multi-stat grid */
                   <div className="grid grid-cols-3 gap-3 mb-3">
                     {selected.featuredStat.stats.map((s, i) => (
                       <div key={i} className="text-center">
                         <p
-                          className={`text-xl sm:text-2xl font-black leading-none mb-1 ${
-                            isEdu(selected) ? "text-blue-700" : "text-amber-500"
-                          }`}
+                          className="text-xl sm:text-2xl font-black leading-none mb-1"
+                          style={{ color: isEdu(selected) ? "#818cf8" : "#fbbf24" }}
                         >
                           {s.value}
                         </p>
-                        <p className="text-[11px] text-slate-500 leading-tight">{s.label}</p>
+                        <p className="text-[11px] leading-tight" style={{ color: "rgba(255,255,255,0.4)" }}>{s.label}</p>
                       </div>
                     ))}
                   </div>
@@ -605,24 +602,24 @@ export const AcademicTimeline = () => {
                   /* Single stat */
                   <>
                     <p
-                      className={`text-3xl sm:text-4xl font-black leading-none mb-1 ${
-                        isEdu(selected) ? "text-blue-700" : "text-amber-500"
-                      }`}
+                      className="text-3xl sm:text-4xl font-black leading-none mb-1"
+                      style={{ color: isEdu(selected) ? "#818cf8" : "#fbbf24" }}
                     >
                       {selected.featuredStat.value}
                     </p>
-                    <p className="text-sm text-slate-500 mb-3">{selected.featuredStat.label}</p>
+                    <p className="text-sm mb-3" style={{ color: "rgba(255,255,255,0.4)" }}>{selected.featuredStat.label}</p>
                   </>
                 )}
                 <div className="flex flex-wrap gap-2 mt-3">
                   {selected.featuredStat.tags.map((tag, i) => (
                     <span
                       key={i}
-                      className={`text-xs font-medium px-2.5 py-1 rounded-full border ${
-                        isEdu(selected)
-                          ? "border-blue-200 text-blue-700 bg-blue-50"
-                          : "border-amber-200 text-amber-700 bg-amber-50"
-                      }`}
+                      className="text-xs font-medium px-2.5 py-1 rounded-full"
+                      style={{
+                        background: isEdu(selected) ? "rgba(99,102,241,0.1)" : "rgba(245,158,11,0.1)",
+                        color: isEdu(selected) ? "#818cf8" : "#fbbf24",
+                        border: isEdu(selected) ? "1px solid rgba(99,102,241,0.2)" : "1px solid rgba(245,158,11,0.2)",
+                      }}
                     >
                       {tag}
                     </span>
@@ -631,7 +628,7 @@ export const AcademicTimeline = () => {
               </div>
 
               {/* Short description */}
-              <p className="text-sm text-slate-600 leading-relaxed mb-6">
+              <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.5)" }}>
                 {selected.shortDescription}
               </p>
 
@@ -641,7 +638,8 @@ export const AcademicTimeline = () => {
                   onClick={() => setModalOpen(true)}
                   variant="outline"
                   size="sm"
-                  className="gap-2 h-9 text-sm font-medium border-slate-200 hover:border-slate-300"
+                  className="gap-2 h-9 text-sm font-medium"
+                  style={{ borderColor: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", background: "transparent" }}
                   aria-label={`View full details for ${selected.title}`}
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -653,7 +651,8 @@ export const AcademicTimeline = () => {
                     href={lnk.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-blue-600 hover:underline font-medium"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium hover:opacity-80"
+                    style={{ color: "#818cf8" }}
                   >
                     {lnk.label}
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -667,7 +666,7 @@ export const AcademicTimeline = () => {
 
       {/* Full detail modal */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto bg-background/95 backdrop:bg-black/60">
+        <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto" style={{ background: "#111118", border: "1px solid rgba(255,255,255,0.08)" }}>
           <DialogHeader>
             <div className="flex items-start gap-3 sm:gap-4 mb-3">
               {selected.logo && (
@@ -678,26 +677,27 @@ export const AcademicTimeline = () => {
                 />
               )}
               <div className="flex-1 min-w-0">
-                <Badge
-                  className={`mb-2 text-xs sm:text-sm ${
-                    isEdu(selected)
-                      ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white"
-                      : "bg-gradient-to-r from-amber-400 to-orange-400 text-white"
-                  }`}
+                <span
+                  className="mb-2 text-xs sm:text-sm px-3 py-1 rounded-full inline-flex items-center gap-2"
+                  style={{
+                    background: isEdu(selected) ? "rgba(99,102,241,0.15)" : "rgba(245,158,11,0.15)",
+                    color: isEdu(selected) ? "#818cf8" : "#fbbf24",
+                    border: isEdu(selected) ? "1px solid rgba(99,102,241,0.3)" : "1px solid rgba(245,158,11,0.3)",
+                  }}
                 >
                   {selected.startDate} – {selected.endDate}
                   {selected.ranking && (
-                    <span className="ml-2 inline-flex items-center">
+                    <span className="inline-flex items-center">
                       <Award className="w-3 h-3 mr-1" />
                       {selected.ranking}
                     </span>
                   )}
-                </Badge>
-                <DialogTitle className="text-xl sm:text-2xl font-bold text-slate-900 mb-1 leading-tight">
+                </span>
+                <DialogTitle className="text-xl sm:text-2xl font-bold mb-1 leading-tight text-white">
                   {selected.title}
                 </DialogTitle>
-                <p className="text-sm sm:text-base font-semibold text-slate-700">{selected.institution}</p>
-                <p className="text-xs sm:text-sm text-slate-500">{selected.location}</p>
+                <p className="text-sm sm:text-base font-semibold" style={{ color: "rgba(255,255,255,0.6)" }}>{selected.institution}</p>
+                <p className="text-xs sm:text-sm" style={{ color: "rgba(255,255,255,0.35)" }}>{selected.location}</p>
               </div>
             </div>
           </DialogHeader>
@@ -706,9 +706,9 @@ export const AcademicTimeline = () => {
             {selected.sections?.map((sec, i) => {
               const IconCmp = SectionIconMap[sec.icon];
               return (
-                <div key={i} className={i > 0 ? "border-t border-slate-100 pt-6" : ""}>
-                  <h4 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
-                    <IconCmp className="w-4 h-4 text-blue-600" />
+                <div key={i} className={i > 0 ? "pt-6" : ""} style={i > 0 ? { borderTop: "1px solid rgba(255,255,255,0.07)" } : {}}>
+                  <h4 className="text-base font-bold flex items-center gap-2 mb-3 text-white">
+                    <IconCmp className="w-4 h-4" style={{ color: "#6366f1" }} />
                     {sec.title}
                   </h4>
                   <ul className="space-y-2">
@@ -717,9 +717,9 @@ export const AcademicTimeline = () => {
                       const text = isRich ? it.text : it;
                       const link = isRich && it.link ? it.link : undefined;
                       return (
-                        <li key={idx} className="flex flex-col gap-1.5 text-sm text-slate-700">
+                        <li key={idx} className="flex flex-col gap-1.5 text-sm" style={{ color: "rgba(255,255,255,0.6)" }}>
                           <div className="flex items-start gap-2.5">
-                            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" aria-hidden="true" />
+                            <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#6366f1" }} aria-hidden="true" />
                             <span>{text}</span>
                           </div>
                           {link && (
@@ -727,7 +727,8 @@ export const AcademicTimeline = () => {
                               href={link.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-blue-200 text-blue-600 hover:bg-blue-50 text-xs font-medium transition w-fit ml-4"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium transition w-fit ml-4 hover:opacity-80"
+                              style={{ border: "1px solid rgba(99,102,241,0.3)", color: "#818cf8", background: "rgba(99,102,241,0.08)" }}
                             >
                               {link.label}
                               <ExternalLink className="w-3 h-3" />
@@ -758,22 +759,23 @@ export const AcademicTimeline = () => {
             })}
 
             {selected.highlights?.length ? (
-              <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-6">
+              <div className="flex flex-wrap gap-2 pt-6" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
                 {selected.highlights.map((h, i) => (
-                  <Badge key={i} variant="secondary" className="text-sm py-1 px-3">{h}</Badge>
+                  <span key={i} className="text-sm py-1 px-3 rounded-full" style={{ background: "rgba(99,102,241,0.1)", color: "#818cf8", border: "1px solid rgba(99,102,241,0.2)" }}>{h}</span>
                 ))}
               </div>
             ) : null}
 
             {selected.links?.length ? (
-              <div className="flex flex-wrap gap-3 border-t border-slate-100 pt-6">
+              <div className="flex flex-wrap gap-3 pt-6" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
                 {selected.links.map((lnk, i) => (
                   <a
                     key={i}
                     href={lnk.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-blue-600 hover:underline font-medium"
+                    className="inline-flex items-center gap-2 text-sm font-medium hover:opacity-80"
+                    style={{ color: "#818cf8" }}
                   >
                     {lnk.label}
                     <ExternalLink className="w-4 h-4" />

@@ -88,7 +88,7 @@ export const BookChapters = () => {
   const chapter = bookChaptersData[current];
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 bg-slate-50">
+    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6" style={{ background: "#0d0d16" }}>
       <div className="container mx-auto max-w-5xl">
 
         {/* Header */}
@@ -98,7 +98,7 @@ export const BookChapters = () => {
               className="inline-block h-1 w-10 rounded-full"
               style={{ background: "linear-gradient(to right, #7c3aed, #0891b2)" }}
             />
-            <span className="text-[11px] font-bold text-violet-700 uppercase tracking-widest">
+            <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#a78bfa" }}>
               Knowledge Transfer
             </span>
             <span
@@ -108,12 +108,12 @@ export const BookChapters = () => {
           </div>
           <h2
             style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}
-            className="font-black text-slate-900 tracking-tight leading-tight mb-3"
+            className="font-black tracking-tight leading-tight mb-3 text-white"
           >
-            <BookOpen className="inline-block w-8 h-8 mr-2 text-violet-700 align-middle" aria-hidden="true" />
+            <BookOpen className="inline-block w-8 h-8 mr-2 align-middle" style={{ color: "#a78bfa" }} aria-hidden="true" />
             Book Chapters
           </h2>
-          <p className="text-[15px] text-slate-500 max-w-2xl mx-auto">
+          <p className="text-[15px] max-w-2xl mx-auto" style={{ color: "rgba(255,255,255,0.45)" }}>
             3 contributions published in 2025 — Elsevier and CRC Press volumes on nanomedicine,
             drug delivery, and AI-driven screening.
           </p>
@@ -223,7 +223,7 @@ export const BookChapters = () => {
                   aria-label={`Go to chapter ${i + 1}`}
                   onClick={() => setCurrent(i)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === current ? "w-6 bg-slate-800" : "w-1.5 bg-slate-300 hover:bg-slate-400"
+                    i === current ? "w-6" : "w-1.5"
                   }`}
                 />
               ))}
@@ -233,25 +233,25 @@ export const BookChapters = () => {
 
         {/* Modal Dialog */}
         <Dialog open={!!selectedChapter} onOpenChange={() => setSelectedChapter(null)}>
-          <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto bg-background/95 backdrop:bg-black/60">
+          <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto" style={{ background: "#111118", border: "1px solid rgba(255,255,255,0.08)" }}>
             {selectedChapter && (
               <>
                 <DialogHeader>
                   <div className="flex items-start gap-2 sm:gap-3 mb-3 sm:mb-4">
-                    <Badge variant="secondary" className="shrink-0 text-xs sm:text-sm">
+                    <span className="shrink-0 text-xs sm:text-sm px-2 py-1 rounded" style={{ background: "rgba(167,139,250,0.15)", color: "#a78bfa" }}>
                       {selectedChapter.year}
-                    </Badge>
-                    <Badge variant="outline" className="text-xs sm:text-sm">
+                    </span>
+                    <span className="text-xs sm:text-sm px-2 py-1 rounded" style={{ border: "1px solid rgba(167,139,250,0.3)", color: "#c4b5fd" }}>
                       {selectedChapter.type}
-                    </Badge>
+                    </span>
                   </div>
-                  <DialogTitle className="text-xl sm:text-2xl leading-tight pr-8">
+                  <DialogTitle className="text-xl sm:text-2xl leading-tight pr-8 text-white">
                     {selectedChapter.title}
                   </DialogTitle>
-                  <DialogDescription className="italic text-sm sm:text-base mt-2">
+                  <DialogDescription className="italic text-sm sm:text-base mt-2" style={{ color: "rgba(255,255,255,0.45)" }}>
                     {selectedChapter.book} — {selectedChapter.publisher}
                   </DialogDescription>
-                  <p className="text-sm text-slate-600 mt-1">{selectedChapter.authors}</p>
+                  <p className="text-sm mt-1" style={{ color: "rgba(255,255,255,0.5)" }}>{selectedChapter.authors}</p>
                 </DialogHeader>
 
                 {selectedChapter.image && (
@@ -265,8 +265,8 @@ export const BookChapters = () => {
 
                 <div className="space-y-4">
                   <div>
-                    <h4 className="font-semibold text-base sm:text-lg mb-2">Summary</h4>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <h4 className="font-semibold text-base sm:text-lg mb-2 text-white">Summary</h4>
+                    <p className="text-sm sm:text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
                       {selectedChapter.summary}
                     </p>
                   </div>

@@ -25,7 +25,7 @@ export const ClientsCarousel = () => {
     if (!track) return;
     let frame: number;
     let pos = 0;
-    const speed = 0.5;
+    const speed = 0.45;
     const halfWidth = track.scrollWidth / 2;
 
     const tick = () => {
@@ -39,37 +39,59 @@ export const ClientsCarousel = () => {
   }, []);
 
   return (
-    <section className="bg-white border-y border-slate-100 py-10 overflow-hidden">
-      <div className="max-w-5xl mx-auto px-6 sm:px-10 mb-6">
+    <section
+      className="overflow-hidden py-10"
+      style={{
+        background: "#0d0d16",
+        borderTop: "1px solid rgba(255,255,255,0.05)",
+        borderBottom: "1px solid rgba(255,255,255,0.05)",
+      }}
+    >
+      <div className="max-w-5xl mx-auto px-6 sm:px-10 mb-7">
         <div className="flex items-center gap-2 mb-1">
           <span
-            className="inline-block h-1 w-10 rounded-full"
-            style={{ background: "linear-gradient(to right, #1d4ed8, #0891b2)" }}
+            className="inline-block h-px w-8"
+            style={{ background: "linear-gradient(to right, #6366f1, #0ea5e9)" }}
           />
-          <span className="text-[11px] font-bold text-blue-700 uppercase tracking-widest">
-            Training & Consulting
+          <span
+            className="text-[10px] font-bold uppercase tracking-widest"
+            style={{ color: "#818cf8" }}
+          >
+            Training &amp; Consulting
           </span>
         </div>
         <h2
-          className="font-black text-slate-900 tracking-tight"
+          className="font-black tracking-tight text-white"
           style={{ fontSize: "clamp(1.3rem, 2.4vw, 1.8rem)" }}
         >
-          Organizations I've trained in AI & Data Science
+          Organizations I've trained in AI &amp; Data Science
         </h2>
       </div>
 
       <div className="relative">
         <div
-          className="flex gap-12 items-center will-change-transform"
+          className="flex gap-14 items-center will-change-transform"
           ref={trackRef}
           style={{ width: "max-content" }}
         >
           {DOUBLED.map((client, i) => (
             <div
               key={i}
-              className="flex-shrink-0 h-14 flex items-center justify-center grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-              style={{ minWidth: 140 }}
+              className="flex-shrink-0 h-14 flex items-center justify-center transition-all duration-300"
+              style={{
+                minWidth: 140,
+                filter: "brightness(0) invert(1)",
+                opacity: 0.45,
+              }}
               title={client.name}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLDivElement).style.filter = "none";
+                (e.currentTarget as HTMLDivElement).style.opacity = "1";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLDivElement).style.filter = "brightness(0) invert(1)";
+                (e.currentTarget as HTMLDivElement).style.opacity = "0.45";
+              }}
             >
               <img
                 src={client.logo}
@@ -80,8 +102,14 @@ export const ClientsCarousel = () => {
             </div>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent" />
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 w-20"
+          style={{ background: "linear-gradient(to right, #0d0d16, transparent)" }}
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-20"
+          style={{ background: "linear-gradient(to left, #0d0d16, transparent)" }}
+        />
       </div>
     </section>
   );

@@ -139,15 +139,15 @@ export const LinkedInFeed = () => {
   }, [emblaApi]);
 
   return (
-    <section className="bg-white border-y border-slate-100 py-14 overflow-hidden">
+    <section className="py-14 overflow-hidden" style={{ background: "#0d0d16" }}>
       <div className="max-w-5xl mx-auto px-6 sm:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="inline-block h-1 w-10 rounded-full" style={{ background: "linear-gradient(to right,#1d4ed8,#0891b2)" }} />
-              <span className="text-[11px] font-bold text-blue-700 uppercase tracking-widest">LinkedIn · Latest Posts</span>
+              <span className="inline-block h-px w-8 rounded-full" style={{ background: "linear-gradient(to right,#6366f1,#0ea5e9)" }} />
+              <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#818cf8" }}>LinkedIn · Latest Posts</span>
             </div>
-            <h2 className="font-black text-slate-900 tracking-tight leading-tight" style={{ fontSize: "clamp(1.6rem,2.8vw,2.2rem)" }}>
+            <h2 className="font-black tracking-tight leading-tight text-white" style={{ fontSize: "clamp(1.6rem,2.8vw,2.2rem)" }}>
               News & Updates
             </h2>
           </div>
@@ -166,7 +166,8 @@ export const LinkedInFeed = () => {
             {POSTS.map((post) => (
               <div key={post.id} className="flex-shrink-0 px-3" style={{ width: "min(480px, 88vw)" }}>
                 <a href={post.url} target="_blank" rel="noopener noreferrer"
-                  className="block rounded-2xl overflow-hidden border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 bg-white group">
+                  className="block rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.09)" }}>
 
                   {/* BIG IMAGE — protagonist */}
                   <div className="relative overflow-hidden" style={{ height: 320 }}>
@@ -191,20 +192,20 @@ export const LinkedInFeed = () => {
                     {/* Profile */}
                     <div className="flex items-center gap-2.5 mb-3">
                       <img src={profilePhoto} alt="Cristian F. Rodríguez"
-                        className="w-9 h-9 rounded-full object-cover border border-slate-200 flex-shrink-0" />
+                        className="w-9 h-9 rounded-full object-cover flex-shrink-0" style={{ border: "1px solid rgba(255,255,255,0.15)" }} />
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-slate-900 leading-tight truncate">Cristian F. Rodríguez</p>
-                        <p className="text-[11px] text-slate-400 truncate">Statistics & AI Professor · {post.date}</p>
+                        <p className="text-sm font-bold leading-tight truncate text-white">Cristian F. Rodríguez</p>
+                        <p className="text-[11px] truncate" style={{ color: "rgba(255,255,255,0.4)" }}>Statistics & AI Professor · {post.date}</p>
                       </div>
                     </div>
 
                     {/* Text */}
-                    <p className="text-[13px] text-slate-700 leading-relaxed line-clamp-2 mb-3">
+                    <p className="text-[13px] leading-relaxed line-clamp-2 mb-3" style={{ color: "rgba(255,255,255,0.65)" }}>
                       {post.text}
                     </p>
 
                     {/* Engagement */}
-                    <div className="flex items-center gap-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400">
+                    <div className="flex items-center gap-4 pt-3 text-[11px]" style={{ borderTop: "1px solid rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.4)" }}>
                       <span className="flex items-center gap-1"><ThumbsUp className="w-3.5 h-3.5 text-[#0A66C2]" />{fmt(post.likes)}</span>
                       <span className="flex items-center gap-1"><MessageSquare className="w-3.5 h-3.5" />{post.comments}</span>
                       <span className="flex items-center gap-1"><Repeat2 className="w-3.5 h-3.5" />{post.reposts}</span>
@@ -220,12 +221,14 @@ export const LinkedInFeed = () => {
         </div>
 
         <button onClick={scrollPrev}
-          className="absolute left-2 sm:left-4 top-[160px] z-10 bg-white border border-slate-200 shadow-lg rounded-full w-11 h-11 flex items-center justify-center hover:bg-slate-50 transition-colors">
-          <ChevronLeft className="w-5 h-5 text-slate-700" />
+          className="absolute left-2 sm:left-4 top-[160px] z-10 rounded-full w-11 h-11 flex items-center justify-center transition-colors"
+          style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)" }}>
+          <ChevronLeft className="w-5 h-5 text-white" />
         </button>
         <button onClick={scrollNext}
-          className="absolute right-2 sm:right-4 top-[160px] z-10 bg-white border border-slate-200 shadow-lg rounded-full w-11 h-11 flex items-center justify-center hover:bg-slate-50 transition-colors">
-          <ChevronRight className="w-5 h-5 text-slate-700" />
+          className="absolute right-2 sm:right-4 top-[160px] z-10 rounded-full w-11 h-11 flex items-center justify-center transition-colors"
+          style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)" }}>
+          <ChevronRight className="w-5 h-5 text-white" />
         </button>
       </div>
 
@@ -233,7 +236,12 @@ export const LinkedInFeed = () => {
       <div className="flex justify-center gap-2 mt-6">
         {POSTS.map((_, i) => (
           <button key={i} onClick={() => emblaApi?.scrollTo(i)}
-            className={`rounded-full transition-all duration-300 ${i === selectedIndex ? "w-6 h-2 bg-[#0A66C2]" : "w-2 h-2 bg-slate-300 hover:bg-slate-400"}`}
+            className="rounded-full transition-all duration-300"
+            style={{
+              width: i === selectedIndex ? "1.5rem" : "0.5rem",
+              height: "0.5rem",
+              background: i === selectedIndex ? "#6366f1" : "rgba(255,255,255,0.2)",
+            }}
             aria-label={`Post ${i + 1}`} />
         ))}
       </div>

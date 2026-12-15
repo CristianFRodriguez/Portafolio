@@ -224,29 +224,29 @@ export const Publications = () => {
   const pub = publications[current] ?? publications[0];
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 bg-white">
+    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6" style={{ background: "#0a0a0f" }}>
       <div className="container mx-auto max-w-5xl">
         {/* Header */}
         <div className="text-center mb-10 sm:mb-14">
           <div className="flex items-center justify-center gap-2 mb-3">
             <span
               className="inline-block h-1 w-10 rounded-full"
-              style={{ background: "linear-gradient(to right, #1d4ed8, #0891b2)" }}
+              style={{ background: "linear-gradient(to right, #6366f1, #0ea5e9)" }}
             />
-            <span className="text-[11px] font-bold text-blue-700 uppercase tracking-widest">Research</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#818cf8" }}>Research</span>
             <span
-              className="inline-block h-1 w-10 rounded-full"
-              style={{ background: "linear-gradient(to left, #1d4ed8, #0891b2)" }}
+              className="inline-block h-px w-8 rounded-full"
+              style={{ background: "linear-gradient(to left, #6366f1, #0ea5e9)" }}
             />
           </div>
           <h2
             style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}
-            className="font-black text-slate-900 tracking-tight leading-tight mb-3"
+            className="font-black tracking-tight leading-tight mb-3 text-white"
           >
-            <BookOpen className="inline-block w-8 h-8 mr-2 text-blue-700 align-middle" aria-hidden="true" />
+            <BookOpen className="inline-block w-8 h-8 mr-2 align-middle" style={{ color: "#6366f1" }} aria-hidden="true" />
             Peer-Reviewed Publications
           </h2>
-          <p className="text-[15px] text-slate-500 max-w-2xl mx-auto">
+          <p className="text-[15px] max-w-2xl mx-auto" style={{ color: "rgba(255,255,255,0.45)" }}>
             13 scientific contributions across AI-driven modeling, nanomaterials, and
             computational biomedical engineering — from pattern discovery to clinical insight.
           </p>
@@ -364,9 +364,11 @@ export const Publications = () => {
                   aria-selected={i === current}
                   aria-label={`Go to publication ${i + 1}`}
                   onClick={() => setCurrent(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === current ? "w-6 bg-slate-800" : "w-1.5 bg-slate-300 hover:bg-slate-400"
-                  }`}
+                  className="h-1.5 rounded-full transition-all duration-300"
+                  style={{
+                    width: i === current ? "1.5rem" : "0.375rem",
+                    background: i === current ? "#6366f1" : "rgba(255,255,255,0.2)",
+                  }}
                 />
               ))}
             </div>
@@ -375,22 +377,22 @@ export const Publications = () => {
 
         {/* Modal Dialog */}
         <Dialog open={!!selectedPublication} onOpenChange={() => setSelectedPublication(null)}>
-          <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto bg-background/95 backdrop:bg-black/60">
+          <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto" style={{ background: "#111118", border: "1px solid rgba(255,255,255,0.08)" }}>
             {selectedPublication && (
               <>
                 <DialogHeader>
                   <div className="flex items-start gap-2 sm:gap-3 mb-3 sm:mb-4">
-                    <Badge variant="secondary" className="shrink-0 text-xs sm:text-sm">
+                    <span className="shrink-0 text-xs sm:text-sm px-2 py-1 rounded" style={{ background: "rgba(99,102,241,0.15)", color: "#818cf8" }}>
                       {selectedPublication.year}
-                    </Badge>
-                    <Badge variant="outline" className="text-xs sm:text-sm">
+                    </span>
+                    <span className="text-xs sm:text-sm px-2 py-1 rounded" style={{ border: "1px solid rgba(99,102,241,0.3)", color: "#a5b4fc" }}>
                       {selectedPublication.type}
-                    </Badge>
+                    </span>
                   </div>
-                  <DialogTitle className="text-xl sm:text-2xl leading-tight pr-8">
+                  <DialogTitle className="text-xl sm:text-2xl leading-tight pr-8 text-white">
                     {selectedPublication.title}
                   </DialogTitle>
-                  <DialogDescription className="italic text-sm sm:text-base mt-2">
+                  <DialogDescription className="italic text-sm sm:text-base mt-2" style={{ color: "rgba(255,255,255,0.45)" }}>
                     {selectedPublication.journal}
                   </DialogDescription>
                 </DialogHeader>
@@ -406,19 +408,19 @@ export const Publications = () => {
 
                 <div className="space-y-4">
                   <div>
-                    <h4 className="font-semibold text-base sm:text-lg mb-2">Summary</h4>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <h4 className="font-semibold text-base sm:text-lg mb-2 text-white">Summary</h4>
+                    <p className="text-sm sm:text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
                       {selectedPublication.summary}
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="font-semibold text-sm mb-2">Research Areas</h4>
+                    <h4 className="font-semibold text-sm mb-2 text-white">Research Areas</h4>
                     <div className="flex flex-wrap gap-1.5 sm:gap-2">
                       {selectedPublication.tags.map((tag, idx) => (
-                        <Badge key={idx} variant="outline" className="text-xs">
+                        <span key={idx} className="text-xs px-2 py-1 rounded" style={{ background: "rgba(99,102,241,0.1)", color: "#a5b4fc", border: "1px solid rgba(99,102,241,0.2)" }}>
                           {tag}
-                        </Badge>
+                        </span>
                       ))}
                     </div>
                   </div>

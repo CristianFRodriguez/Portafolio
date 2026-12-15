@@ -26,6 +26,13 @@ type CourseCard = {
   icon: string;
 };
 
+const accentColors: Record<CourseAccent, { top: string; tag: string; tagBg: string }> = {
+  blue:   { top: "#3b82f6", tag: "#93c5fd", tagBg: "rgba(59,130,246,0.12)" },
+  violet: { top: "#8b5cf6", tag: "#c4b5fd", tagBg: "rgba(139,92,246,0.12)" },
+  teal:   { top: "#14b8a6", tag: "#5eead4", tagBg: "rgba(20,184,166,0.12)" },
+  amber:  { top: "#f59e0b", tag: "#fcd34d", tagBg: "rgba(245,158,11,0.12)" },
+  rose:   { top: "#f43f5e", tag: "#fda4af", tagBg: "rgba(244,63,94,0.12)" },
+};
 const accentMap: Record<CourseAccent, { border: string; badge: string; tag: string }> = {
   blue:   { border: "border-t-blue-500",   badge: "bg-blue-600",   tag: "bg-blue-50 border-blue-200 text-blue-700" },
   violet: { border: "border-t-violet-500", badge: "bg-violet-600", tag: "bg-violet-50 border-violet-200 text-violet-700" },
@@ -89,7 +96,7 @@ const courses: CourseCard[] = [
 
 export const CoursesTeaching = () => {
   return (
-    <section className="py-12 sm:py-16 px-4 sm:px-6 bg-gradient-to-b from-slate-50/60 to-white">
+    <section className="py-12 sm:py-16 px-4 sm:px-6" style={{ background: "#0a0a0f" }}>
       <div className="container mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="text-center mb-10 sm:mb-14">
@@ -98,32 +105,32 @@ export const CoursesTeaching = () => {
               className="inline-block h-1 w-10 rounded-full"
               style={{ background: "linear-gradient(to right, #1d4ed8, #0891b2)" }}
             />
-            <span className="text-[11px] font-bold text-blue-700 uppercase tracking-widest">
+            <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#818cf8" }}>
               Teaching
             </span>
             <span
-              className="inline-block h-1 w-10 rounded-full"
-              style={{ background: "linear-gradient(to left, #1d4ed8, #0891b2)" }}
+              className="inline-block h-px w-8 rounded-full"
+              style={{ background: "linear-gradient(to left, #6366f1, #0ea5e9)" }}
             />
           </div>
           <h2
             style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}
-            className="font-black text-slate-900 tracking-tight leading-tight mb-3"
+            className="font-black tracking-tight leading-tight mb-3 text-white"
           >
             Training tomorrow's<br className="hidden sm:block" /> data-driven scientists
           </h2>
-          <p className="text-[15px] text-slate-500 max-w-2xl mx-auto mb-6">
+          <p className="text-[15px] max-w-2xl mx-auto mb-6" style={{ color: "rgba(255,255,255,0.45)" }}>
             Courses built around computational modeling, AI, and experimental validation —
             bridging data science with biomedical innovation at Universidad de los Andes.
           </p>
           {/* Prominent rating */}
-          <div className="inline-flex items-center gap-3 bg-white border border-slate-200 rounded-2xl px-5 py-3 shadow-sm">
+          <div className="inline-flex items-center gap-3 rounded-2xl px-5 py-3" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}>
             <div className="text-center">
               <p
                 className="font-black leading-none"
                 style={{
                   fontSize: "1.8rem",
-                  background: "linear-gradient(135deg, #1d4ed8 0%, #0891b2 100%)",
+                  background: "linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
@@ -131,12 +138,12 @@ export const CoursesTeaching = () => {
               >
                 4.9
               </p>
-              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">out of 5.0</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.4)" }}>out of 5.0</p>
             </div>
-            <div className="w-px h-8 bg-slate-200" />
+            <div className="w-px h-8" style={{ background: "rgba(255,255,255,0.1)" }} />
             <div className="text-left">
-              <p className="text-sm font-semibold text-slate-700">Teaching Evaluation</p>
-              <p className="text-xs text-slate-400">Top quartile · Faculty of Engineering</p>
+              <p className="text-sm font-semibold text-white">Teaching Evaluation</p>
+              <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>Top quartile · Faculty of Engineering</p>
             </div>
           </div>
         </div>
@@ -155,7 +162,12 @@ export const CoursesTeaching = () => {
             {courses.map((course, index) => (
               <CarouselItem key={course.title} className="pl-3 md:pl-4 basis-[90%] sm:basis-[80%] md:basis-1/2 lg:basis-1/3 snap-center">
                 <Card
-                  className={`group overflow-hidden border-slate-200 border-t-4 ${accentMap[course.accent].border} bg-white hover:shadow-lg hover:scale-[1.02] transition-all duration-300 flex flex-col h-full rounded-2xl shadow-sm`}
+                  className="group overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full rounded-2xl"
+                  style={{
+                    background: "rgba(255,255,255,0.04)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    borderTop: `3px solid ${accentColors[course.accent].top}`,
+                  }}
                 >
                   {/* Course Image */}
                   <div className="relative w-full aspect-video overflow-hidden bg-slate-100">
@@ -170,17 +182,17 @@ export const CoursesTeaching = () => {
 
                   <CardHeader className="pb-2 pt-4">
                     <div className="flex items-start justify-between gap-2">
-                      <CardTitle className="text-base font-bold leading-tight text-slate-900 flex-1">
+                      <CardTitle className="text-base font-bold leading-tight text-white flex-1">
                         {course.title}
                       </CardTitle>
-                      <Badge variant="secondary" className="shrink-0 text-xs">
+                      <span className="shrink-0 text-xs px-2 py-0.5 rounded" style={{ background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.6)" }}>
                         {course.year}
-                      </Badge>
+                      </span>
                     </div>
                   </CardHeader>
 
                   <CardContent className="flex-1 flex flex-col justify-between space-y-3 pt-0">
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
                       {course.description}
                     </p>
 
@@ -189,7 +201,12 @@ export const CoursesTeaching = () => {
                       {course.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border ${accentMap[course.accent].tag}`}
+                          className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium"
+                          style={{
+                            background: accentColors[course.accent].tagBg,
+                            color: accentColors[course.accent].tag,
+                            border: `1px solid ${accentColors[course.accent].top}40`,
+                          }}
                         >
                           {tag}
                         </span>
@@ -197,9 +214,9 @@ export const CoursesTeaching = () => {
                     </div>
 
                     {/* University Badge */}
-                    <div className="flex items-center gap-2 pt-1 border-t border-slate-100">
-                      <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider">QS #212</span>
-                      <span className="text-[10px] text-slate-400">Universidad de los Andes</span>
+                    <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+                      <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "#fbbf24" }}>QS #212</span>
+                      <span className="text-[10px]" style={{ color: "rgba(255,255,255,0.4)" }}>Universidad de los Andes</span>
                     </div>
                   </CardContent>
                 </Card>

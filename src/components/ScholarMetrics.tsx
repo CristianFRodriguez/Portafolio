@@ -1,12 +1,6 @@
 import { ExternalLink, TrendingUp } from "lucide-react";
 import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  Cell,
+  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell,
 } from "recharts";
 
 interface ScholarMetricsProps {
@@ -28,51 +22,64 @@ interface StatCardProps {
 
 const StatCard = ({ label, value, sub, accent, index }: StatCardProps) => (
   <div
-    className="flex flex-col items-center justify-center rounded-2xl p-5 border transition-all duration-200 animate-fade-in group hover:shadow-md hover:-translate-y-0.5"
+    className="flex flex-col items-center justify-center p-6 transition-all duration-200 group"
     style={{
       animationDelay: `${index * 80}ms`,
-      borderColor: accent ? "rgba(29,78,216,0.25)" : "rgb(226,232,240)",
-      background: accent
-        ? "linear-gradient(135deg, rgba(29,78,216,0.06) 0%, rgba(8,145,178,0.08) 100%)"
-        : "white",
+      borderRight: index < 3 ? "1px solid rgba(255,255,255,0.06)" : undefined,
     }}
     aria-label={`${label}: ${value}`}
   >
-    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 text-center">
+    <p
+      className="text-[10px] font-bold uppercase tracking-widest mb-3 text-center"
+      style={{ color: "rgba(255,255,255,0.3)" }}
+    >
       {label}
     </p>
     <p
       className="font-black leading-none tracking-tight"
       style={{
-        fontSize: "clamp(2rem, 4vw, 2.6rem)",
+        fontSize: "clamp(2.2rem, 4vw, 3rem)",
         background: accent
-          ? "linear-gradient(135deg, #1d4ed8 0%, #0891b2 100%)"
-          : undefined,
-        WebkitBackgroundClip: accent ? "text" : undefined,
-        WebkitTextFillColor: accent ? "transparent" : undefined,
-        backgroundClip: accent ? "text" : undefined,
-        color: accent ? undefined : "#0f172a",
+          ? "linear-gradient(135deg, #818cf8 0%, #38bdf8 100%)"
+          : "linear-gradient(135deg, #f8fafc 0%, rgba(248,250,252,0.7) 100%)",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        backgroundClip: "text",
       }}
     >
       {value}
     </p>
-    {sub && <p className="text-[10px] text-slate-400 mt-1 text-center">{sub}</p>}
+    {sub && (
+      <p
+        className="text-[10px] mt-1.5 text-center font-medium"
+        style={{ color: "rgba(255,255,255,0.25)" }}
+      >
+        {sub}
+      </p>
+    )}
   </div>
 );
 
 const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-slate-900 text-white rounded-lg px-3 py-2 shadow-xl text-xs">
-        <p className="font-semibold">{payload[0].payload.year}</p>
-        <p className="text-cyan-400">{payload[0].value} citations</p>
+      <div
+        className="rounded-xl px-4 py-3 text-xs"
+        style={{
+          background: "#1a1a2e",
+          border: "1px solid rgba(99,102,241,0.3)",
+          boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
+        }}
+      >
+        <p className="font-semibold text-white/80">{payload[0].payload.year}</p>
+        <p style={{ color: "#818cf8" }}>{payload[0].value} citations</p>
       </div>
     );
   }
   return null;
 };
 
-const BAR_COLORS = ["#3b82f6", "#2563eb", "#0891b2", "#60a5fa"];
+const BAR_COLORS = ["#6366f1", "#818cf8", "#0ea5e9", "#38bdf8"];
 
 export const ScholarMetrics = ({
   publications = 14,
@@ -88,7 +95,13 @@ export const ScholarMetrics = ({
   scholarUrl = "https://scholar.google.com/citations?user=ZtjgHeMAAAAJ&hl=en",
 }: ScholarMetricsProps) => {
   return (
-    <section className="bg-slate-50/60 border-y border-slate-100">
+    <section
+      style={{
+        background: "#0d0d16",
+        borderTop: "1px solid rgba(255,255,255,0.05)",
+        borderBottom: "1px solid rgba(255,255,255,0.05)",
+      }}
+    >
       <div className="max-w-5xl mx-auto px-6 sm:px-10 py-14">
 
         {/* Header */}
@@ -96,20 +109,26 @@ export const ScholarMetrics = ({
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span
-                className="inline-block h-1 w-10 rounded-full"
-                style={{ background: "linear-gradient(to right, #1d4ed8, #0891b2)" }}
+                className="inline-block h-px w-8 rounded-full"
+                style={{ background: "linear-gradient(to right, #6366f1, #0ea5e9)" }}
               />
-              <span className="text-[11px] font-bold text-blue-700 uppercase tracking-widest">
+              <span
+                className="text-[10px] font-bold uppercase tracking-widest"
+                style={{ color: "#818cf8" }}
+              >
                 Research Impact
               </span>
             </div>
             <h2
-              className="font-black text-slate-900 tracking-tight leading-tight"
+              className="font-black tracking-tight leading-tight text-white"
               style={{ fontSize: "clamp(1.6rem, 2.8vw, 2.2rem)" }}
             >
               Data speaks for itself
             </h2>
-            <p className="text-[14px] text-slate-500 mt-1">
+            <p
+              className="text-[14px] mt-1"
+              style={{ color: "rgba(255,255,255,0.4)" }}
+            >
               Metrics sourced from Google Scholar · Updated 2026
             </p>
           </div>
@@ -117,7 +136,12 @@ export const ScholarMetrics = ({
             href={scholarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 border border-blue-200 bg-blue-50 hover:bg-blue-100 rounded-full px-4 py-1.5 transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-4 py-1.5 transition-all shrink-0 hover:opacity-80"
+            style={{
+              color: "#818cf8",
+              border: "1px solid rgba(99,102,241,0.3)",
+              background: "rgba(99,102,241,0.08)",
+            }}
           >
             View full profile
             <ExternalLink className="w-3 h-3" />
@@ -125,24 +149,37 @@ export const ScholarMetrics = ({
         </div>
 
         {/* Main card */}
-        <div className="rounded-2xl border border-slate-100 bg-white shadow-sm overflow-hidden">
+        <div
+          className="rounded-2xl overflow-hidden"
+          style={{
+            background: "rgba(255,255,255,0.03)",
+            border: "1px solid rgba(255,255,255,0.07)",
+          }}
+        >
+          {/* Top accent line */}
+          <div
+            className="h-px w-full"
+            style={{ background: "linear-gradient(to right, #6366f1, #0ea5e9, transparent)" }}
+          />
 
           {/* KPI Cards row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-slate-100">
+          <div className="grid grid-cols-2 sm:grid-cols-4">
             <StatCard label="Publications" value={publications} accent index={0} />
             <StatCard label="Citations" value={citations} sub="total" accent index={1} />
             <StatCard label="h-index" value={hIndex} sub="career" index={2} />
             <StatCard label="i10-index" value={i10Index} sub="career" index={3} />
           </div>
 
-          {/* Divider */}
-          <div className="border-t border-slate-100" />
+          <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }} />
 
-          {/* Chart full width */}
+          {/* Chart */}
           <div className="p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-3.5 h-3.5 text-blue-600" />
-              <p className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <div className="flex items-center gap-2 mb-5">
+              <TrendingUp className="w-3.5 h-3.5" style={{ color: "#818cf8" }} />
+              <p
+                className="text-xs font-bold uppercase tracking-wider"
+                style={{ color: "rgba(255,255,255,0.4)" }}
+              >
                 Citations by Year
               </p>
             </div>
@@ -154,19 +191,28 @@ export const ScholarMetrics = ({
                 >
                   <XAxis
                     dataKey="year"
-                    stroke="#94a3b8"
-                    style={{ fontSize: "12px" }}
+                    stroke="rgba(255,255,255,0.2)"
+                    style={{ fontSize: "12px", fill: "rgba(255,255,255,0.4)" }}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
-                    stroke="#94a3b8"
-                    style={{ fontSize: "12px" }}
+                    stroke="rgba(255,255,255,0.2)"
+                    style={{ fontSize: "12px", fill: "rgba(255,255,255,0.4)" }}
                     tickLine={false}
                     axisLine={false}
                   />
-                  <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(241,245,249,0.6)" }} />
-                  <Bar dataKey="citations" radius={[6, 6, 0, 0]} animationDuration={700} animationBegin={200} maxBarSize={80}>
+                  <Tooltip
+                    content={<CustomTooltip />}
+                    cursor={{ fill: "rgba(99,102,241,0.08)" }}
+                  />
+                  <Bar
+                    dataKey="citations"
+                    radius={[6, 6, 0, 0]}
+                    animationDuration={700}
+                    animationBegin={200}
+                    maxBarSize={80}
+                  >
                     {byYear.map((_, i) => (
                       <Cell key={i} fill={BAR_COLORS[i % BAR_COLORS.length]} />
                     ))}
