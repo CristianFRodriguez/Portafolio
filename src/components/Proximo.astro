@@ -1,0 +1,15 @@
+---
+import { Image } from "astro:assets";
+import { rutaCaso } from "../casos";
+import { fotos } from "../lib";
+const { en = false } = Astro.props;
+---
+<section class="proximo" data-escena="fija" aria-labelledby="t-proximo">
+  <div class="proximo-fijo">
+    <Image src={fotos["ecopetrol-grupo"]} alt={en ? "Cristian with participants from the Ecopetrol refinery, several in uniform" : "Cristian con participantes de la refinería de Ecopetrol, varios con uniforme"} widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" quality={82} />
+    <div class="proximo-texto">
+      <h2 id="t-proximo">{en ? "Your team could be next." : "El próximo puede ser tu equipo."}</h2>
+      <p>{en ? "With the Ecopetrol team in Barrancabermeja." : "Con el equipo de Ecopetrol en Barrancabermeja."} <a href={rutaCaso("ecopetrol", en)}>{en ? "See what we did" : "Ver qué hicimos"}</a></p>
+    </div>
+  </div>
+</section>

@@ -2,15 +2,15 @@
 import "../styles/global.css";
 import scholar from "../data/scholar.json";
 import { CORREO, LINKEDIN } from "../lib";
-interface Props { titulo: string; descripcion: string; idioma?: "es" | "en"; alterna?: boolean }
-const { titulo, descripcion, idioma = "es", alterna = false } = Astro.props;
+interface Props { titulo: string; descripcion: string; idioma?: "es" | "en"; /** La misma página en el otro idioma */ otra?: string }
+const { titulo, descripcion, idioma = "es", otra } = Astro.props;
 const en = idioma === "en";
 const url = new URL(Astro.url.pathname, Astro.site);
-const og = new URL("/og.jpg", Astro.site);
+const og = new URL(en ? "/og-en.jpg" : "/og.jpg", Astro.site);
 const enlaces = en
-  ? [["/en/#research", "Research"], ["/en/#teaching", "Teaching"], ["/investigacion/", "All publications"], ["/", "ES"]]
-  : [["/#formacion", "Formación"], ["/#casos", "Casos"], ["/videos/", "Videos"], ["/investigacion/", "Investigación"], ["/en/", "EN"]];
-const boton = en ? { href: `mailto:${CORREO}`, texto: "Write to me" } : { href: "#contacto", texto: "Llevar IA a mi equipo" };
+  ? [["/en/research/", "Research"], ["/en/#training", "Training"], ["/en/#cases", "Cases"], ["/en/videos/", "Videos"], [otra ?? "/", "ES"]]
+  : [["/#formacion", "Formación"], ["/#casos", "Casos"], ["/videos/", "Videos"], ["/investigacion/", "Investigación"], [otra ?? "/en/", "EN"]];
+const boton = en ? { href: "#contact", texto: "Write to me" } : { href: Astro.url.pathname.startsWith("/404") ? "/#contacto" : "#contacto", texto: "Llevar IA a mi equipo" };
 const persona = {
   "@context": "https://schema.org", "@type": "Person", name: "Cristian F. Rodríguez", url: Astro.site?.href,
   jobTitle: en ? "Instructor Professor" : "Profesor", worksFor: { "@type": "CollegeOrUniversity", name: "Universidad de los Andes" },
@@ -25,9 +25,12 @@ const persona = {
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={url} />
-    {alterna && <link rel="alternate" hreflang="es" href={new URL("/", Astro.site)} />}
-    {alterna && <link rel="alternate" hreflang="en" href={new URL("/en/", Astro.site)} />}
+    {otra && <link rel="alternate" hreflang="es" href={en ? new URL(otra, Astro.site) : url} />}
+    {otra && <link rel="alternate" hreflang="en" href={en ? url : new URL(otra, Astro.site)} />}
+    {otra && <link rel="alternate" hreflang="x-default" href={en ? new URL(otra, Astro.site) : url} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={titulo} />
@@ -47,11 +50,11 @@ const persona = {
     <header class="nav" data-nav>
       <nav class="nav-fila" aria-label={en ? "Main" : "Principal"}>
         <a class="nav-nombre" href={en ? "/en/" : "/"}>Cristian F. Rodríguez</a>
-        <ul class="nav-lista">{enlaces.map(([h, t]) => <li><a href={h} aria-current={Astro.url.pathname === h ? "page" : undefined}>{t}</a></li>)}</ul>
+        <ul class="nav-lista">{enlaces.map(([h, t]) => <li><a href={h} hreflang={t === "EN" ? "en" : t === "ES" ? "es" : undefined} aria-label={t === "EN" ? "English version" : t === "ES" ? "Versión en español" : undefined} aria-current={Astro.url.pathname === h ? "page" : undefined}>{t}</a></li>)}</ul>
         <a class="boton" href={boton.href}><span class="largo">{boton.texto}</span><span class="corto">{en ? "Contact" : "Contacto"}</span></a>
         <details class="nav-menu" data-menu>
           <summary>{en ? "Menu" : "Menú"}</summary>
-          <ul class="nav-lista">{enlaces.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+          <ul class="nav-lista">{enlaces.map(([h, t]) => <li><a href={h} aria-current={Astro.url.pathname === h ? "page" : undefined}>{t === "EN" ? "English" : t === "ES" ? "Español" : t}</a></li>)}</ul>
         </details>
       </nav>
     </header>

@@ -1,6 +1,12 @@
 ---
-orden: 1
+orden: 2
 quien: Davivienda
+forma: partida
+foto: davivienda-cierre
+fotoAlt: Grupo de participantes con sus diplomas en unas escaleras
+foco: 50% 62%
+foto2: davivienda-aula
+foto2Alt: Cristian, de pie, habla con un grupo sentado en círculo
 titulo: Desarrollar con IA y defenderlo ante un comité
 resumen: Equipos de tecnología que construyen con IA a partir de especificaciones y sustentan lo que hicieron.
 dato: "+60"

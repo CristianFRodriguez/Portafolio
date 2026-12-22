@@ -1,26 +1,11 @@
 ---
-import { getCollection, render } from "astro:content";
-import Base from "../../layouts/Base.astro";
-import Pieza from "../../components/Pieza.astro";
-import Cierre from "../../components/Cierre.astro";
+import PaginaCaso from "../../components/PaginaCaso.astro";
+import { losCasos } from "../../casos";
 
 export async function getStaticPaths() {
-  const casos = (await getCollection("casos")).sort((a, b) => a.data.orden - b.data.orden);
+  const casos = await losCasos();
   return casos.map((caso, i) => ({ params: { caso: caso.id }, props: { caso, siguiente: casos[(i + 1) % casos.length] } }));
 }
 const { caso, siguiente } = Astro.props;
-const { Content } = await render(caso);
 ---
-<Base titulo={`${caso.data.titulo} | Cristian F. Rodríguez`} descripcion={caso.data.resumen}>
-  <div class="cabecera"><div class="ancho"><p>{caso.data.quien}</p><h1 style="max-width:18ch">{caso.data.titulo}</h1></div></div>
-  <div class="banda" style="padding-top:0">
-    <div class="ancho caso">
-      <Pieza caso={caso} enlazada={false} />
-      <article class="prosa"><Content />{caso.data.credito && <p class="credito">{caso.data.credito}</p>}</article>
-    </div>
-  </div>
-  <div class="banda niebla" style="padding-block:clamp(48px,6vw,88px)">
-    <a class="ancho siguiente" href={`/casos/${siguiente.id}/`}><span>Siguiente caso</span><h2>{siguiente.data.titulo}</h2></a>
-  </div>
-  <Cierre />
-</Base>
+<PaginaCaso caso={caso} siguiente={siguiente} />

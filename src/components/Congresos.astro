@@ -1,0 +1,12 @@
+---
+import { Image } from "astro:assets";
+import congresos from "../data/congresos.json";
+import { fotos } from "../lib";
+const { en = false } = Astro.props;
+---
+<h2 style="margin-bottom:28px">{en ? "Conferences" : "Congresos"}</h2>
+<div class="tira" style="margin:0 0 40px">
+  <figure><div class="foto"><Image src={fotos["bmes-podio"]} alt={en ? "Cristian presents his talk from the podium at the BMES meeting" : "Cristian presenta su ponencia desde el podio del congreso BMES"} widths={[480, 800, 1200]} sizes="(max-width: 820px) 100vw, 56vw" quality={74} style="object-position:60% 35%" /></div><figcaption>BMES 2026, Orlando</figcaption></figure>
+  <figure><div class="foto"><Image src={fotos["bmes-equipo"]} alt={en ? "Team behind giant letters that read BMES" : "Equipo detrás de unas letras gigantes que dicen BMES"} widths={[480, 800, 1200]} sizes="(max-width: 820px) 130vw, 60vw" quality={74} style="object-position:38% 60%" /></div><figcaption>{en ? "The team at BMES 2026" : "El equipo en BMES 2026"}</figcaption></figure>
+</div>
+<ol class="pubs">{congresos.map((c) => <li><time datetime={String(c.anio)}>{c.anio}</time><div><strong>{c.evento}</strong><span class="dato-pub" lang={en || !c.temaEn ? "en" : undefined}>{en ? c.temaEn ?? c.tema : c.tema}</span></div></li>)}</ol>

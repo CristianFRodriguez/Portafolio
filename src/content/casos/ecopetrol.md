@@ -1,6 +1,11 @@
 ---
-orden: 4
+orden: 1
 quien: Ecopetrol, Barrancabermeja
+foto: ecopetrol-grupo
+fotoAlt: Participantes de la refinería con Cristian, varios con uniforme
+foco: 50% 68%
+foto2: ecopetrol-letrero
+foto2Alt: Cristian junto al letrero de Ecopetrol en la entrada de la refinería
 titulo: Un agente que prepara los informes
 resumen: Un programa de IA en la refinería que terminó con un equipo automatizando su propio trabajo.
 logo: ecopetrol

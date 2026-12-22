@@ -1,6 +1,7 @@
 ---
-orden: 2
+orden: 3
 quien: Bioestadística, Uniandes
+foco: 50% 58%
 titulo: El Gran Premio del Bobo
 resumen: Un cierre de semestre con retos por todo el campus, un lápiz en la mano y nada de IA.
 foto: gran-premio

@@ -1,0 +1,11 @@
+---
+import PaginaCaso from "../../../components/PaginaCaso.astro";
+import { losCasos } from "../../../casos";
+
+export async function getStaticPaths() {
+  const casos = await losCasos(true);
+  return casos.map((caso, i) => ({ params: { caso: caso.id }, props: { caso, siguiente: casos[(i + 1) % casos.length] } }));
+}
+const { caso, siguiente } = Astro.props;
+---
+<PaginaCaso caso={caso} siguiente={siguiente} en />

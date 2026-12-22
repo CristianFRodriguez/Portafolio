@@ -1,23 +1,22 @@
 ---
 import { Image } from "astro:assets";
-import type { CollectionEntry } from "astro:content";
+import Dato from "./Dato.astro";
+import { rutaCaso, type Caso } from "../casos";
 import { fotos, logos } from "../lib";
-interface Props { caso: CollectionEntry<"casos">; enlazada?: boolean }
-const { caso, enlazada = true } = Astro.props;
+interface Props { caso: Caso; en?: boolean }
+const { caso, en = false } = Astro.props;
 const d = caso.data;
-const gafas = caso.id === "gafas-con-ia";
-const Tag = enlazada ? "a" : "div";
-const tono = d.foto ? "con-foto" : gafas ? "negra" : !d.logo ? "amarilla letra" : d.dato ? "" : "letra";
 ---
-<Tag class:list={["pieza", tono]} href={enlazada ? `/casos/${caso.id}/` : undefined} style={`view-transition-name:caso-${caso.id}`}>
-  {d.foto && <Image src={fotos[d.foto]} alt={d.fotoAlt ?? ""} widths={[449]} quality={85} />}
-  {d.logo && <Image class="logo" src={logos[d.logo]} alt={d.quien} height={124} />}
-  {!d.logo && !d.foto && <span class="quien">{d.quien}</span>}
-  {d.dato && <div><span class="cifra">{gafas ? d.dato : <span class="marca">{d.dato}</span>}</span><small style="display:block;margin-top:14px">{d.datoTexto}</small></div>}
-  {gafas && <div class="puntos" aria-hidden="true">{Array.from({ length: 100 }, (_, i) => <i style={`--i:${i}`} />)}</div>}
-  {enlazada && <div class="pie">
-    {d.foto && <span class="quien">{d.quien}</span>}
+<a class:list={["pieza", d.forma, { negra: caso.id === "gafas-con-ia" }]} href={rutaCaso(caso.id, en)}>
+  <div class="foto" style={`view-transition-name:caso-${caso.id}`}>
+    <Image src={fotos[d.foto]} alt={d.fotoAlt} widths={[480, 800, 1200]} sizes="(max-width: 820px) 160vw, 75vw" quality={74} style={`object-position:${d.foco}`} />
+    {d.logo && <span class="placa"><Image src={logos[d.logo]} alt={d.quien} height={124} /></span>}
+    {d.fotoNota && <small class="nota">{d.fotoNota}</small>}
+  </div>
+  <div class="pie">
+    {!d.logo && <span class="quien">{d.quien}</span>}
+    <Dato caso={caso} />
     <h3>{d.titulo}</h3>
     <p>{d.resumen}</p>
-  </div>}
-</Tag>
+  </div>
+</a>

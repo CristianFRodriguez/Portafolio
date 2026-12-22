@@ -1,0 +1,11 @@
+---
+import type { Caso } from "../casos";
+interface Props { caso: Caso }
+const { caso } = Astro.props;
+const d = caso.data;
+const gafas = caso.id === "gafas-con-ia";
+---
+{d.dato && <div class="dato">
+  <span class="cifra">{gafas ? d.dato : <span class="marca">{d.dato}</span>}</span><small>{d.datoTexto}</small>
+  {gafas && <div class="puntos" aria-hidden="true">{Array.from({ length: 100 }, (_, i) => <i style={`--i:${i}`} />)}</div>}
+</div>}

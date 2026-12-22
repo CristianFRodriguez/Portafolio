@@ -1,3 +1,29 @@
 [
-  { "texto": "Mis estudiantes de Bioestadística corrieron por el campus con un lápiz en la mano. Y yo terminé con un nudo en la garganta…", "enlace": "https://www.linkedin.com/posts/cristian-felipe-rodriguez-ospino_uniandes-i-ugcPost-7538087930012217344-Xic5/" }
+  {
+    "foto": "mural-uniandes",
+    "foco": "50% 60%",
+    "alt": "Cristian frente a un mural de colores en Uniandes",
+    "texto": "La semana pasada vi por primera vez nuestro proyecto pintado en un muro de Uniandes. No en una presentación, no en un paper…",
+    "enlace": "https://www.linkedin.com/posts/cristian-felipe-rodriguez-ospino_la-semana-pasada-vi-por-primera-vez-nuestro-ugcPost-7497705107464249344-tj0G/",
+    "altEn": "Cristian in front of a colorful mural at Uniandes",
+    "textoEn": "Last week I saw our project painted on a wall at Uniandes for the first time. Not in a presentation, not in a paper…"
+  },
+  {
+    "foto": "grupo-nano",
+    "foco": "66% 60%",
+    "alt": "Cristian con su grupo de Nanobiotecnología al aire libre",
+    "texto": "Les pedí a mis estudiantes que trajeran Milo, vino, canela y harina a la universidad…",
+    "enlace": "https://www.linkedin.com/posts/cristian-felipe-rodriguez-ospino_les-ped%C3%AD-a-mis-estudiantes-que-trajeran-milo-ugcPost-7465110180297437185-UrWB/",
+    "altEn": "Cristian with his Nanobiotechnology class outdoors",
+    "textoEn": "I asked my students to bring Milo, wine, cinnamon and flour to the university…"
+  },
+  {
+    "foto": "panel-ibio",
+    "foco": "36% 50%",
+    "alt": "Cristian conversa en un panel de egresados",
+    "texto": "¿Voy a conseguir trabajo? ¿Lo que aprendí si me va a servir? ¿Y si la IA me reemplaza antes de…",
+    "enlace": "https://www.linkedin.com/posts/cristian-felipe-rodriguez-ospino_ibioandino-ingenieraedabiomaezdica-inteligenciaartificial-ugcPost-7536503893275373569-NSxI/",
+    "altEn": "Cristian talks on an alumni panel",
+    "textoEn": "Will I find a job? Will what I learned be useful to me? And what if AI replaces me before…"
+  }
 ]

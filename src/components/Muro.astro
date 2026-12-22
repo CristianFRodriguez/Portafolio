@@ -1,0 +1,106 @@
+---
+import { getImage } from "astro:assets";
+import album from "../data/album.json";
+import { fotos } from "../lib";
+interface Props { titulo: string; en?: boolean }
+const { titulo, en = false } = Astro.props;
+const t = en
+  ? { ampliar: "Enlarge photo", album: "Enlarged photos", de: "of", atras: "Previous", sigue: "Next", cerrar: "Close" }
+  : { ampliar: "Ampliar foto", album: "Fotos ampliadas", de: "de", atras: "Anterior", sigue: "Siguiente", cerrar: "Cerrar" };
+// Cinco columnas de tres. La foto del centro es la que abre la escena; en celular se leen por filas y sigue en el centro.
+const columnas = [
+  [["davivienda-cierre", 1.5], ["panel-ibio", 0.9], ["equipo-lacardio", 1.1]],
+  [["gran-premio", 0.8], ["ecopetrol-letrero", 1.4], ["bmes-podio", 1]],
+  [["lacardio-premio", 0.8], ["equipo-poster", 1.1], ["bmes-equipo", 0.8]],
+  [["uniandes-manos", 1], ["mural-uniandes", 1.5], ["ecopetrol-grupo", 0.9]],
+  [["davivienda-aula", 1.1], ["clase-tablero", 1], ["clase-ia", 1.3]],
+] as const;
+const CENTRO = 7;
+let n = 0;
+const muro = await Promise.all(columnas.map((col) => Promise.all(col.map(async ([id, alto]) => {
+  const src = fotos[id];
+  const k = n++;
+  const f = album[id];
+  return {
+    k, alto, foco: f.foco, alt: en ? f.altEn : f.alt, pie: en ? f.pieEn : f.pie,
+    chica: await getImage({ src, widths: k === CENTRO ? [640, 960, Math.min(1600, src.width)] : [320, 480, 640], format: "webp", quality: 74 }),
+    grande: await getImage({ src, width: Math.min(1600, src.width), format: "webp", quality: 80 }),
+  };
+}))));
+---
+<section class="muro" id="fotos" data-escena="fija" aria-labelledby="t-muro">
+  <div class="muro-fijo">
+    <h2 id="t-muro">{titulo}</h2>
+    <div class="muro-red" data-muro>
+      {muro.map((col, c) => (
+        <div style={`--c:${c - 2}`}>
+          {col.map((f) => (
+            <button type="button" class:list={{ centro: f.k === CENTRO }} style={`--alto:${f.alto}`} data-grande={f.grande.src} data-alt={f.alt} data-pie={f.pie} aria-label={`${t.ampliar}: ${f.pie}`}>
+              <img src={f.chica.src} srcset={f.chica.srcSet.attribute} sizes={f.k === CENTRO ? "(max-width: 820px) 260vw, 100vw" : "(max-width: 820px) 60vw, 34vw"} alt={f.alt} loading="lazy" decoding="async" style={`object-position:${f.foco}`} />
+              <span aria-hidden="true">{f.pie}</span>
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<dialog class="album" data-album data-de={t.de} aria-label={t.album}>
+  <figure><img alt="" /><figcaption></figcaption></figure>
+  <div class="album-mandos">
+    <span data-lugar aria-live="polite"></span>
+    <button type="button" data-paso="-1">{t.atras}</button>
+    <button type="button" data-paso="1" autofocus>{t.sigue}</button>
+    <button type="button" data-cerrar>{t.cerrar}</button>
+  </div>
+</dialog>
+<script>
+  const red = document.querySelector<HTMLElement>("[data-muro]")!;
+  const fotos = [...red.querySelectorAll<HTMLButtonElement>("button")];
+  const centro = red.querySelector<HTMLElement>(".centro")!;
+  // Cuánto hay que acercarse para que la foto del centro llene la pantalla, y desde qué altura para no cortar cabezas
+  const medir = () => {
+    const z = Math.max(red.offsetWidth / centro.offsetWidth, red.offsetHeight / centro.offsetHeight) * 1.04;
+    red.style.setProperty("--z", String(z));
+    red.style.setProperty("--y", `${(centro.offsetTop * z + 12) / (z - 1)}px`);
+  };
+  new ResizeObserver(medir).observe(red);
+
+  // Con el teclado, la escena avanza hasta que se ven todas las fotos
+  const escena = red.closest<HTMLElement>(".muro")!;
+  red.addEventListener("focusin", (e) => {
+    if (!(e.target as Element).matches(":focus-visible") || album.open) return;
+    const fin = escena.getBoundingClientRect().bottom + scrollY - innerHeight;
+    requestAnimationFrame(() => scrollTo({ top: fin, behavior: "instant" }));
+  });
+
+  const album = document.querySelector<HTMLDialogElement>("[data-album]")!;
+  const img = album.querySelector("img")!;
+  let i = 0;
+  const poner = (j: number) => {
+    i = (j + fotos.length) % fotos.length;
+    const { grande, alt, pie } = fotos[i].dataset;
+    img.src = grande!;
+    img.alt = alt!;
+    album.querySelector("figcaption")!.textContent = pie!;
+    album.querySelector("[data-lugar]")!.textContent = `${i + 1} ${album.dataset.de} ${fotos.length}`;
+    new Image().src = fotos[(i + 1) % fotos.length].dataset.grande!;
+  };
+  const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches && "startViewTransition" in document;
+  const cambiar = (que: () => void) => { if (suave) document.startViewTransition(async () => { que(); await img.decode().catch(() => {}); }); else que(); };
+  fotos.forEach((b, j) => b.addEventListener("click", () => {
+    const mini = b.querySelector("img")!;
+    if (suave) mini.style.viewTransitionName = "foto-abierta";
+    cambiar(() => { mini.style.viewTransitionName = ""; poner(j); album.showModal(); });
+  }));
+  album.querySelectorAll<HTMLButtonElement>("[data-paso]").forEach((b) => b.addEventListener("click", () => cambiar(() => poner(i + Number(b.dataset.paso)))));
+  album.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") cambiar(() => poner(i + 1));
+    if (e.key === "ArrowLeft") cambiar(() => poner(i - 1));
+  });
+  album.querySelector("[data-cerrar]")!.addEventListener("click", () => album.close());
+  album.addEventListener("click", (e) => { if (e.target === album) album.close(); });
+  let x0 = 0;
+  album.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  album.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) cambiar(() => poner(i + (d < 0 ? 1 : -1))); });
+</script>

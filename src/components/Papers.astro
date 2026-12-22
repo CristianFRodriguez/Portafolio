@@ -1,0 +1,11 @@
+---
+import destacadas from "../data/destacadas.json";
+import { piso } from "../lib";
+const { en = false } = Astro.props;
+const citas = (n: number) => n > 10 && (en ? `More than ${piso(n, 10)} citations.` : `Más de ${piso(n, 10)} citas.`);
+---
+<ul class="papers">
+  {destacadas.map((p) => (
+    <li data-escena="entra"><p>{en ? p.en : p.es}</p><a class="enlace" lang="en" href={p.enlace}>{p.titulo}</a><small>{p.revista}, {p.anio}. {citas(p.citas)}</small></li>
+  ))}
+</ul>

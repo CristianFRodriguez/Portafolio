@@ -1,13 +1,13 @@
 {
-  "actualizado": "2026-12-21",
+  "actualizado": "2026-12-22",
   "fuente": "https://scholar.google.com/citations?user=ZtjgHeMAAAAJ&hl=en",
-  "citas": 309,
+  "citas": 311,
   "h": 11,
   "i10": 11,
   "porAno": [
     { "year": 2023, "citations": 21 },
     { "year": 2024, "citations": 62 },
     { "year": 2025, "citations": 96 },
-    { "year": 2026, "citations": 121 }
+    { "year": 2026, "citations": 123 }
   ]
 }

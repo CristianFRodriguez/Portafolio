@@ -1,0 +1,8 @@
+---
+const { en = false } = Astro.props;
+// La barra separa los renglones. Las palabras entre asteriscos llevan el resaltador.
+const frase = (en ? "First, the *problem.* | Then, the data. | *AI* comes last." : "Primero el *problema.* | Después los datos. | Por último, la *IA.*").split(" ");
+---
+<section class="frase" data-escena="fija" aria-label={en ? "How I work" : "Cómo trabajo"}>
+  <p style={`--n:${frase.length}`}>{frase.map((w, i) => w === "|" ? <i class="salto"></i> : <><span style={`--i:${i}`} class:list={{ marca: w.startsWith("*") }}>{w.replaceAll("*", "")}</span>{" "}</>)}</p>
+</section>

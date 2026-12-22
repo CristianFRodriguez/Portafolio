@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import impacto from "../data/impacto.json";
+import linkedin from "../data/linkedin.json";
+import capitulos from "../data/capitulos.json";
+import { fechaScholar, fotos, piso, totalCitas, totalPublicaciones } from "../lib";
+const { en = false } = Astro.props;
+const idioma = en ? "en-US" : "es-CO";
+const t = en
+  ? { cifras: "Figures", personas: "people trained in artificial intelligence and data analytics", donde: "In companies, public institutions and Uniandes", horas: "hours of teaching", citas: "citations on Google Scholar", pubs: "publications, including articles, chapters and conference proceedings", caps: "book chapters with Elsevier and CRC Press", seg: "followers on LinkedIn", fuente: "Citations according to Google Scholar," }
+  : { cifras: "Cifras", personas: "personas formadas en inteligencia artificial y analítica de datos", donde: "En empresas, entidades públicas y Uniandes", horas: "horas de clase dictadas", citas: "citas en Google Scholar", pubs: "publicaciones, entre artículos, capítulos y memorias de congreso", caps: "capítulos de libro con Elsevier y CRC Press", seg: "seguidores en LinkedIn", fuente: "Citas según Google Scholar," };
+// Totales de src/data/impacto.json, redondeados hacia abajo a la centena. Con null no se muestran
+const formacion = ([
+  [impacto.personasFormadas, t.personas, t.donde],
+  [impacto.horasDictadas, t.horas, ""],
+] as [number | null, string, string][]).flatMap(([n, que, donde]) => (n === null ? [] : [{ n: piso(n, 100), que, donde }]));
+const cifras = [
+  ["+", totalCitas, t.citas],
+  ["+", totalPublicaciones, t.pubs],
+  ["", capitulos.length, t.caps],
+  ["+", piso(linkedin.seguidores, 100), t.seg],
+] as const;
+const num = (n: number) => n.toLocaleString(idioma, { useGrouping: true });
+---
+<section class="cifras" aria-label={t.cifras} data-escena="entra">
+  <Image class="cifras-fondo" src={fotos["uniandes-manos"]} alt="" widths={[800, 1280, 2000]} sizes="(max-width: 820px) 180vw, 100vw" quality={70} />
+  <div class="ancho">
+    {formacion.length > 0 && <dl class="mayor">{formacion.map(({ n, que, donde }) => <div data-escena="entra"><dt>{que}{donde && <small>{donde}</small>}</dt><dd><span class="marca">{!en && "+"}<span data-cuenta={n}>{num(n)}</span>{en && "+"}</span></dd></div>)}</dl>}
+    <dl>{cifras.map(([signo, n, que]) => <div data-escena="entra"><dt>{que}</dt><dd>{!en && signo}<span data-cuenta={n}>{num(n)}</span>{en && signo}</dd></div>)}</dl>
+    <p class="fuente">{t.fuente} {fechaScholar(idioma)}.</p>
+  </div>
+</section>
+<script>
+  const idioma = document.documentElement.lang === "en" ? "en-US" : "es-CO";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ver = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      ver.unobserve(e.target);
+      const el = e.target as HTMLElement;
+      const fin = Number(el.dataset.cuenta);
+      const texto = el.textContent!;
+      const inicio = performance.now();
+      const paso = (t: number) => {
+        const p = Math.min((t - inicio) / 1200, 1);
+        el.textContent = p < 1 ? Math.round(fin * (1 - (1 - p) ** 3)).toLocaleString(idioma) : texto;
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }), { threshold: 0.6 });
+    document.querySelectorAll<HTMLElement>("[data-cuenta]").forEach((n) => ver.observe(n));
+  }
+</script>

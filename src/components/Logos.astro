@@ -1,0 +1,12 @@
+---
+import { Image } from "astro:assets";
+import lista from "../data/logos.json";
+import { logos } from "../lib";
+const { en = false } = Astro.props;
+---
+<section class="logos" aria-labelledby="t-logos">
+  <div class="ancho">
+    <p id="t-logos">{en ? "Organizations I have worked with on AI and data" : "Organizaciones con las que he trabajado en IA y datos"}</p>
+    <ul>{lista.map((l) => <li data-escena="entra"><Image src={logos[l.id]} alt={l.nombre} height={160} style={`--e:${l.escala}`} /></li>)}</ul>
+  </div>
+</section>

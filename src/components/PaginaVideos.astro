@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import Videos from "./Videos.astro";
+import Cierre from "./Cierre.astro";
+const { en = false } = Astro.props;
+const t = en
+  ? { titulo: "Videos on AI and data | Cristian F. Rodríguez", descripcion: "Short videos on responsible AI, agents, dashboards and statistics, created by Cristian F. Rodríguez.", h1: "So how does that work?", bajada: "Short videos I create for each organization's programs and to teach statistics. The videos are in Spanish." }
+  : { titulo: "Videos de IA y datos | Cristian F. Rodríguez", descripcion: "Videos cortos sobre IA responsable, agentes, tableros y estadística, creados por Cristian F. Rodríguez.", h1: "¿Y eso cómo funciona?", bajada: "Videos cortos que creo para los programas de cada organización y para enseñar estadística." };
+---
+<Base idioma={en ? "en" : "es"} otra={en ? "/videos/" : "/en/videos/"} titulo={t.titulo} descripcion={t.descripcion}>
+  <div class="cabecera"><div class="ancho"><h1>{t.h1}</h1><p>{t.bajada}</p></div></div>
+  <div class="banda claro" style="padding-top:0"><div class="ancho"><Videos en={en} /></div></div>
+  <Cierre en={en} />
+</Base>

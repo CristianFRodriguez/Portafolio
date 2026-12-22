@@ -29,7 +29,7 @@
   },
   {
     "titulo": "Magnetoliposomes for nanomedicine: synthesis, characterization, and applications in drug, gene, and peptide delivery",
-    "revista": "Expert Opinion on Drug Delivery (Taylor & Francis)",
+    "revista": "Expert Opinion on Drug Delivery, Vol. 22, No. 8, pp. 1069-1098 (Taylor & Francis)",
     "anio": 2025,
     "tipo": "revision",
     "enlace": "https://www.tandfonline.com/doi/abs/10.1080/17425247.2025.2506829"
@@ -105,10 +105,24 @@
     "enlace": "https://www.mdpi.com/1420-3049/27/19/6198"
   },
   {
+    "titulo": "Modeling and Simulation of Magnetoliposome Formation by Encapsulation of Core-Shell, Magnetite-Chitosan Nanoparticles in Liposomes Enabled by a Low-Cost Microfluidic System",
+    "revista": "Biology and Life Sciences Forum, Vol. 20, No. 1, p. 29 (MDPI)",
+    "anio": 2022,
+    "tipo": "memoria",
+    "enlace": "https://doi.org/10.3390/IECBM2022-13398"
+  },
+  {
+    "titulo": "Study of Spheroids Fusion via Multiphysics Simulations: Feasibility of Applying Permanent Magnetic Field Gradients",
+    "revista": "Biology and Life Sciences Forum, Vol. 20, No. 1, p. 30 (MDPI)",
+    "anio": 2022,
+    "tipo": "memoria",
+    "enlace": "https://doi.org/10.3390/IECBM2022-13386"
+  },
+  {
     "titulo": "In silico study of spheroids fusion through magnetic field gradients",
     "revista": "2021 IEEE 2nd international congress of biomedical engineering and bioengineering (CI-IB&BI), pp. 1-9 (IEEE)",
     "anio": 2021,
     "tipo": "memoria",
-    "enlace": "https://ieeexplore.ieee.org/document/9626089"
+    "enlace": "https://doi.org/10.1109/CI-IBBI54220.2021.9626089"
   }
 ]

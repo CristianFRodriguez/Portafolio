@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import { fotos } from "../lib";
+const { en = false } = Astro.props;
+const servicios = [
+  { foto: "davivienda-aula", foco: "84% 60%",
+    es: ["Formación para equipos", "Áreas de talento y de tecnología que quieren llevar la IA al trabajo diario.", "Un programa a la medida en IA generativa, analítica, agentes y gobernanza."],
+    en: ["Training for teams", "HR and technology departments that want to bring AI into daily work.", "A tailored program on generative AI, analytics, agents and governance."] },
+  { foto: "conferencia-distrital", foco: "50% 20%",
+    es: ["Conferencias y paneles", "Eventos, empresas y universidades que necesitan hablar de IA sin humo.", "IA explicada con claridad, con ejemplos y con evidencia."],
+    en: ["Talks and panels", "Events, companies and universities that need to talk about AI without the hype.", "AI explained clearly, with examples and evidence."] },
+  { foto: "equipo-lacardio", foco: "48% 72%",
+    es: ["Consultoría en datos e IA", "Equipos con un problema concreto y datos por aprovechar.", "Un camino del problema al prototipo, con validación estadística."],
+    en: ["Data and AI consulting", "Teams with a specific problem and data waiting to be used.", "A path from problem to prototype, with statistical validation."] },
+];
+---
+<section class="banda" id={en ? "training" : "formacion"}>
+  <div class="ancho">
+    <div class="intro" data-escena="entra"><h2>{en ? "Three ways to work together" : "Tres formas de trabajar juntos"}</h2></div>
+    <ul class="servicios" data-escena="pila">
+      {servicios.map((s) => {
+        const [nombre, quien, recibe] = en ? s.en : s.es;
+        return (
+          <li>
+            <div class="servicio">
+              <div>
+                <h3>{nombre}</h3>
+                <p><strong>{en ? "Who it is for" : "Para quién"}</strong>{quien}</p>
+                <p><strong>{en ? "What you get" : "Qué recibes"}</strong>{recibe}</p>
+              </div>
+              <Image src={fotos[s.foto]} alt="" widths={[480, 800, 1280]} sizes="(max-width: 820px) 130vw, 64vw" quality={74} style={`object-position:${s.foco}`} />
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

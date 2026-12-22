@@ -2,29 +2,31 @@
 import { Image } from "astro:assets";
 import datos from "../data/videos.json";
 import { portadas } from "../lib";
-interface Props { limite?: number; destacar?: boolean }
-const { limite, destacar = false } = Astro.props;
+interface Props { limite?: number; destacar?: boolean; en?: boolean }
+const { limite, destacar = false, en = false } = Astro.props;
 const lista = limite ? datos.slice(0, limite) : datos;
+const t = en ? { filtrar: "Filter", todos: "All", ver: "Watch video", cerrar: "Close" } : { filtrar: "Filtrar", todos: "Todos", ver: "Ver video", cerrar: "Cerrar" };
+const tema = (x: string) => (en && x === "Estadística" ? "Statistics" : x);
 const temas = [...new Set(lista.map((v) => v.tema))];
 ---
 <div data-galeria>
-  <div class="filtros" role="group" aria-label="Filtrar">
-    {["Todos", ...temas].map((t, n) => <button type="button" data-tema={n ? t : ""} aria-pressed={n ? "false" : "true"}>{t}</button>)}
+  <div class="filtros" role="group" aria-label={t.filtrar}>
+    {["", ...temas].map((x) => <button type="button" data-tema={x} aria-pressed={x ? "false" : "true"}>{x ? tema(x) : t.todos}</button>)}
   </div>
   <div class:list={["videos", { destacar }]} data-destacar={destacar ? "" : undefined}>
     {lista.map((v, n) => (
       <article class="video" data-tema={v.tema} data-escena="entra">
-        <button type="button" data-video={v.id} data-titulo={v.titulo} data-subtitulos={v.subtitulos ? "" : undefined} aria-label={`Ver video: ${v.titulo} (${v.duracion})`}>
+        <button type="button" data-video={v.id} data-titulo={en ? v.tituloEn : v.titulo} data-subtitulos={v.subtitulos ? "" : undefined} aria-label={`${t.ver}: ${en ? v.tituloEn : v.titulo} (${v.duracion})`}>
           <Image src={portadas[v.id]} alt="" widths={[480, 800, 1200]} sizes={destacar && n === 0 ? "(max-width: 600px) 100vw, 64vw" : "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 32vw"} format="avif" quality={48} />
           <span class="tiempo" aria-hidden="true">{v.duracion}</span>
         </button>
-        <div><h3>{v.titulo}</h3><p>{v.nota}</p><p class="para">{v.tema}</p></div>
+        <div><h3>{en ? v.tituloEn : v.titulo}</h3><p>{en ? v.notaEn : v.nota}</p><p class="para">{tema(v.tema)}</p></div>
       </article>
     ))}
   </div>
 </div>
 <dialog class="visor" data-visor aria-labelledby="visor-titulo">
-  <header><h3 id="visor-titulo"></h3><button type="button" data-cerrar>Cerrar</button></header>
+  <header><h3 id="visor-titulo"></h3><button type="button" data-cerrar>{t.cerrar}</button></header>
   <video controls playsinline></video>
 </dialog>
 <script>
@@ -39,20 +41,26 @@ const temas = [...new Set(lista.map((v) => v.tema))];
 
   const visor = document.querySelector<HTMLDialogElement>("[data-visor]")!;
   const video = visor.querySelector("video")!;
-  const conCursor = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+  const conMovimiento = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  const conCursor = conMovimiento && matchMedia("(hover: hover)").matches;
 
-  galeria.querySelectorAll<HTMLButtonElement>("[data-video]").forEach((b) => {
+  galeria.querySelectorAll<HTMLButtonElement>("[data-video]").forEach((b, n) => {
     const id = b.dataset.video!;
-    if (conCursor) {
-      let previa: HTMLVideoElement | undefined;
-      b.addEventListener("pointerenter", () => {
-        if (!previa) {
-          previa = Object.assign(document.createElement("video"), { src: `/videos/${id}-previa.mp4`, muted: true, loop: true, playsInline: true });
-          b.querySelector("img")!.after(previa);
-        }
-        previa.play().then(() => b.classList.add("viva"), () => {});
-      });
-      b.addEventListener("pointerleave", () => { b.classList.remove("viva"); previa?.pause(); });
+    let previa: HTMLVideoElement | undefined;
+    const mover = () => {
+      if (!previa) {
+        previa = Object.assign(document.createElement("video"), { src: `/videos/${id}-previa.mp4`, muted: true, loop: true, playsInline: true });
+        b.querySelector("img")!.after(previa);
+      }
+      previa.play().then(() => b.classList.add("viva"), () => {});
+    };
+    const parar = () => { b.classList.remove("viva"); previa?.pause(); };
+    // El destacado se mueve solo mientras se ve. En pantallas táctiles, donde no hay cursor, también los demás.
+    const solo = "destacar" in rejilla.dataset && n === 0;
+    if (conMovimiento && (solo || !conCursor)) new IntersectionObserver(([e]) => (e.isIntersecting ? mover() : parar()), { threshold: 0.7 }).observe(b);
+    else if (conCursor) {
+      b.addEventListener("pointerenter", mover);
+      b.addEventListener("pointerleave", parar);
     }
     b.addEventListener("click", () => {
       visor.querySelector("h3")!.textContent = b.dataset.titulo!;

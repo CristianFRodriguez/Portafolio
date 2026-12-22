@@ -1,0 +1,12 @@
+---
+import Pieza from "./Pieza.astro";
+import { losCasos } from "../casos";
+const { en = false } = Astro.props;
+const casos = await losCasos(en);
+---
+<section class="casos niebla" id={en ? "cases" : "casos"} data-escena="lado">
+  <div class="casos-fijo">
+    <div class="intro"><h2>{en ? "In the classroom and beyond" : "En el aula y fuera de ella"}</h2><p>{en ? "What the challenge was, what we did and what came out of it." : "Qué reto había, qué hicimos y qué quedó."}</p></div>
+    <div class="mosaico" data-riel>{casos.map((c) => <Pieza caso={c} en={en} />)}</div>
+  </div>
+</section>

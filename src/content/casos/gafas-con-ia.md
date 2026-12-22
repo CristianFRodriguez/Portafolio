@@ -1,6 +1,10 @@
 ---
-orden: 3
+orden: 4
 quien: Investigación, premio en LaCardio
+forma: partida
+foto: lacardio-premio
+fotoAlt: El equipo de las gafas recibe el reconocimiento en LaCardio
+foco: 53% 40%
 titulo: Gafas con IA que acompañan en el laboratorio
 resumen: Guían a una persona paso a paso y avisan cuando algo se sale del protocolo.
 dato: "93"

@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import { fotos, totalPublicaciones } from "../lib";
+import Base from "../layouts/Base.astro";
+import Barras from "./Barras.astro";
+import Papers from "./Papers.astro";
+import Libros from "./Libros.astro";
+import Congresos from "./Congresos.astro";
+import Cierre from "./Cierre.astro";
+import publicaciones from "../data/publicaciones.json";
+const { en = false } = Astro.props;
+const tipos = en
+  ? { articulo: ["Articles", "Article"], revision: ["Reviews", "Review"], memoria: ["Proceedings", "Conference proceedings"] }
+  : { articulo: ["Artículos", "Artículo"], revision: ["Revisiones", "Revisión"], memoria: ["Memorias de congreso", "Memoria de congreso"] };
+const t = en
+  ? { titulo: "Research and publications | Cristian F. Rodríguez", descripcion: `More than ${totalPublicaciones} publications, including articles, book chapters and conference proceedings, by Cristian F. Rodríguez on AI, computational modeling and nanomaterials.`, h1: "Research", bajada: "AI, computational modeling, microfluidics and nanomaterials, almost always as a team.", alt: "Cristian and his team around a research poster", lista: "Articles and proceedings", filtro: "Filter by type", todas: "All", libros: "Book chapters" }
+  : { titulo: "Investigación y publicaciones | Cristian F. Rodríguez", descripcion: `Más de ${totalPublicaciones} publicaciones, entre artículos, capítulos de libro y congresos, de Cristian F. Rodríguez en IA, modelado computacional y nanomateriales.`, h1: "Investigación", bajada: "IA, modelado computacional, microfluídica y nanomateriales, casi siempre en equipo.", alt: "Cristian y su equipo alrededor de un póster de investigación", lista: "Artículos y memorias", filtro: "Filtrar por tipo", todas: "Todas", libros: "Capítulos de libro" };
+---
+<Base idioma={en ? "en" : "es"} otra={en ? "/investigacion/" : "/en/research/"} titulo={t.titulo} descripcion={t.descripcion}>
+  <div class="cabecera con-foto"><div class="ancho"><div><h1>{t.h1}</h1><p>{t.bajada}</p></div><Image src={fotos["equipo-poster"]} alt={t.alt} widths={[480, 800, 1200]} sizes="(max-width: 820px) 130vw, 66vw" loading="eager" quality={76} /></div></div>
+  <div class="banda" style="padding-top:0"><div class="ancho ciencia"><Barras en={en} /><Papers en={en} /></div></div>
+  <section class="banda niebla" id={en ? "publications" : "publicaciones"}>
+    <div class="ancho">
+      <div class="intro"><h2>{t.lista}</h2></div>
+      <div class="filtros" role="group" aria-label={t.filtro} data-filtros>
+        <button type="button" data-tipo="" aria-pressed="true">{t.todas}</button>
+        {Object.entries(tipos).map(([k, [varios]]) => <button type="button" data-tipo={k} aria-pressed="false">{varios} ({publicaciones.filter((p) => p.tipo === k).length})</button>)}
+      </div>
+      <ol class="pubs" data-pubs>
+        {publicaciones.map((p) => (
+          <li data-tipo={p.tipo}><time datetime={String(p.anio)}>{p.anio}</time><div><a lang="en" href={p.enlace}>{p.titulo}</a><span class="dato-pub">{p.revista}. {tipos[p.tipo as keyof typeof tipos][1]}.</span></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="banda"><div class="ancho"><h2>{t.libros}</h2><Libros /></div></section>
+  <section class="banda" style="padding-top:0"><div class="ancho"><Congresos en={en} /></div></section>
+  <Cierre en={en} />
+</Base>
+<script>
+  const botones = [...document.querySelectorAll<HTMLButtonElement>("[data-filtros] button")];
+  const filas = document.querySelectorAll<HTMLElement>("[data-pubs] li");
+  botones.forEach((b) => b.addEventListener("click", () => {
+    botones.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    filas.forEach((f) => (f.hidden = !!b.dataset.tipo && f.dataset.tipo !== b.dataset.tipo));
+  }));
+</script>

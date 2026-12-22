@@ -1,10 +1,14 @@
 ---
 orden: 5
 quien: Comercializadora de Servicios Financieros, Grupo BBVA
+foto: bbva-tablero
+fotoAlt: Ilustración de un tablero con doce gráficas
+foco: 88% 50%
+fotoNota: Imagen de uno de los videos
 titulo: De usar un chat a construir herramientas propias
 resumen: Los participantes presentaron automatizaciones, dashboards y asistentes hechos por ellos.
 logo: bbva
-credito: Programa dictado con Juan Esteban Rodríguez.
+credito: Programa de la Universidad de los Andes, dictado con Juan Esteban Rodríguez.
 ---
 
 ## El reto
