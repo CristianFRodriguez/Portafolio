@@ -17,4 +17,4 @@ Unas gafas con IA que guían a la persona paso a paso mientras trabaja y detecta
 
 ## Qué quedó
 
-En las pruebas detectaron 93 de cada 100 errores. El trabajo recibió el primer lugar a mejor presentación oral en LaCardio.
+En las pruebas detectaron 93 de cada 100 errores. El trabajo recibió el primer lugar a mejor presentación oral en el Día de la Investigación de LaCardio y la Fundación Neumológica Colombiana.

@@ -8,17 +8,17 @@ const lista = limite ? datos.slice(0, limite) : datos;
 const temas = [...new Set(lista.map((v) => v.tema))];
 ---
 <div data-galeria>
-  <div class="filtros" role="group" aria-label="Filtrar por tema">
+  <div class="filtros" role="group" aria-label="Filtrar">
     {["Todos", ...temas].map((t, n) => <button type="button" data-tema={n ? t : ""} aria-pressed={n ? "false" : "true"}>{t}</button>)}
   </div>
   <div class:list={["videos", { destacar }]} data-destacar={destacar ? "" : undefined}>
     {lista.map((v, n) => (
-      <article class="video" data-tema={v.tema}>
+      <article class="video" data-tema={v.tema} data-escena="entra">
         <button type="button" data-video={v.id} data-titulo={v.titulo} data-subtitulos={v.subtitulos ? "" : undefined} aria-label={`Ver video: ${v.titulo} (${v.duracion})`}>
           <Image src={portadas[v.id]} alt="" widths={[480, 800, 1200]} sizes={destacar && n === 0 ? "(max-width: 600px) 100vw, 64vw" : "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 32vw"} format="avif" quality={48} />
           <span class="tiempo" aria-hidden="true">{v.duracion}</span>
         </button>
-        <div><h3>{v.titulo}</h3><p>{v.nota}</p></div>
+        <div><h3>{v.titulo}</h3><p>{v.nota}</p><p class="para">{v.tema}</p></div>
       </article>
     ))}
   </div>

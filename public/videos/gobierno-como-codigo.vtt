@@ -1,0 +1,55 @@
+WEBVTT
+
+00:01.000 --> 00:04.778
+Hoy casi todo cambio pasa por el mismo comité, sea grande o pequeño.
+
+00:08.267 --> 00:13.005
+¿Y si decidimos una vez, en una política, y verificamos siempre, en el flujo?
+
+00:16.367 --> 00:20.733
+El control vive en cuatro capas: la especificación dice qué riesgo tiene el cambio;
+
+00:20.733 --> 00:22.433
+el agente sabe qué no puede tocar;
+
+00:22.433 --> 00:25.941
+el pipeline verifica que se cumplió; y la plataforma lo muestra.
+
+00:28.267 --> 00:30.223
+Un texto de ayuda es riesgo bajo.
+
+00:30.700 --> 00:33.431
+Pasa los gates automáticos y llega a producción.
+
+00:38.300 --> 00:40.504
+Una regla de negocio nueva es riesgo medio.
+
+00:40.967 --> 00:43.936
+Además de los gates, la revisa un par del equipo.
+
+00:50.300 --> 00:52.729
+El reporte de pérdida de Laura es riesgo alto.
+
+00:53.233 --> 00:55.767
+Si el agente intenta leer un archivo de secretos,
+
+00:55.767 --> 00:57.912
+un hook lo bloquea antes de que pase.
+
+00:58.367 --> 01:01.036
+Y antes de producción firma una persona con nombre.
+
+01:04.300 --> 01:06.561
+La plataforma lo muestra todo en un tablero.
+
+01:07.000 --> 01:09.460
+Y Laura por fin tiene su tarjeta bloqueada.
+
+01:14.333 --> 01:15.572
+Ninguna reunión.
+
+01:16.033 --> 01:17.182
+Toda la evidencia.
+
+01:17.667 --> 01:19.831
+El comité queda para lo excepcional.

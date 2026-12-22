@@ -1,0 +1,55 @@
+WEBVTT
+
+00:02.000 --> 00:03.326
+Les presento a Laura.
+
+00:06.000 --> 00:07.899
+Laura acaba de perder su billetera.
+
+00:08.367 --> 00:10.450
+Abre la app para bloquear su tarjeta.
+
+00:14.600 --> 00:17.598
+Durante cuatro sesiones ustedes construyeron ese cambio.
+
+00:18.033 --> 00:20.833
+Lo especificaron, diseñaron su arquitectura,
+
+00:20.833 --> 00:23.328
+lo aseguraron y lo validaron con evidencia.
+
+00:30.067 --> 00:32.826
+Diecisiete de diecisiete requisitos con prueba.
+
+00:33.267 --> 00:34.518
+Cero defectos.
+
+00:34.967 --> 00:35.972
+Aprobado.
+
+00:37.700 --> 00:39.546
+Y entonces empieza otro camino.
+
+00:40.000 --> 00:41.299
+Comité de riesgo.
+
+00:41.800 --> 00:43.265
+Comité de arquitectura.
+
+00:43.733 --> 00:44.910
+Una firma más.
+
+00:45.400 --> 00:48.387
+Y la frase que todos conocemos: lo escalamos.
+
+00:57.633 --> 01:00.798
+Mientras tanto, Laura sigue con un bloqueo temporal.
+
+01:01.233 --> 01:04.412
+Cualquiera con su sesión abierta podría reactivar la tarjeta.
+
+01:07.533 --> 01:09.293
+Todo está listo menos una línea.
+
+01:09.767 --> 01:11.598
+Esa línea es la clase de hoy.

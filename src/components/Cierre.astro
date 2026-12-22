@@ -4,7 +4,7 @@ import { CORREO, LINKEDIN, fotos } from "../lib";
 const { foto = false } = Astro.props;
 const asunto = `mailto:${CORREO}?subject=${encodeURIComponent("Llevar IA a mi equipo")}`;
 ---
-<section id="contacto" class:list={["cierre", { sola: !foto }]}>
+<section id="contacto" data-escena="entra" class:list={["cierre", { sola: !foto }]}>
   <div class="cierre-texto">
     <h2>¿Qué quieres que tu equipo pueda hacer con IA?</h2>
     <div class="acciones">

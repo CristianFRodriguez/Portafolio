@@ -15,6 +15,7 @@ const imagenes = await Promise.all(lista.map(async (f) => ({
 })));
 const sizes = "(max-width: 820px) 100vw, 48vw";
 ---
+<div class="portada-escena" data-escena="fija">
 <section class="portada">
   <div class="portada-texto">
     <h1>Enseño IA a las empresas con el <span class="marca">rigor</span> de quien la investiga.</h1>
@@ -34,12 +35,14 @@ const sizes = "(max-width: 820px) 100vw, 48vw";
         <img data-src={f.webp.src} data-srcset={f.avif.srcSet.attribute} sizes={sizes} alt={f.alt} width="1080" height="1920" style={`object-position:${f.foco}`} />
       </figure>
     ))}
+    <p class="lema" aria-hidden="true">De la investigación<br />al trabajo de tu equipo.</p>
     <div class="hero-pie">
       <p data-pie-texto>{lista[0].pie}</p>
       <button type="button" data-pausa hidden>Pausar</button>
     </div>
   </div>
 </section>
+</div>
 <script>
   const hero = document.querySelector<HTMLElement>("[data-hero]")!;
   const figuras = [...hero.querySelectorAll("figure")];

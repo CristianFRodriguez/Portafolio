@@ -14,7 +14,7 @@ const tono = d.foto ? "con-foto" : gafas ? "negra" : !d.logo ? "amarilla letra" 
   {d.logo && <Image class="logo" src={logos[d.logo]} alt={d.quien} height={124} />}
   {!d.logo && !d.foto && <span class="quien">{d.quien}</span>}
   {d.dato && <div><span class="cifra">{gafas ? d.dato : <span class="marca">{d.dato}</span>}</span><small style="display:block;margin-top:14px">{d.datoTexto}</small></div>}
-  {gafas && <div class="puntos" aria-hidden="true">{Array.from({ length: 100 }, () => <i />)}</div>}
+  {gafas && <div class="puntos" aria-hidden="true">{Array.from({ length: 100 }, (_, i) => <i style={`--i:${i}`} />)}</div>}
   {enlazada && <div class="pie">
     {d.foto && <span class="quien">{d.quien}</span>}
     <h3>{d.titulo}</h3>

@@ -6,6 +6,7 @@ resumen: Equipos de tecnología que construyen con IA a partir de especificacion
 dato: "+60"
 datoTexto: profesionales de tecnología en el cierre
 logo: davivienda
+credito: Programa de Spec-Driven Development e Inteligencia Artificial de Uniandes Executive Education.
 ---
 
 ## El reto

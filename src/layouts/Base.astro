@@ -38,6 +38,7 @@ const persona = {
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={en ? "en_US" : "es_CO"} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");</script>
     <meta name="theme-color" content="#ffffff" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(persona)} />
   </head>
@@ -66,6 +67,7 @@ const persona = {
       </div>
     </footer>
     <script>
+      import "../scripts/movimiento";
       const nav = document.querySelector("[data-nav]")!;
       const bajar = () => nav.classList.toggle("baja", scrollY > 8);
       addEventListener("scroll", bajar, { passive: true });
