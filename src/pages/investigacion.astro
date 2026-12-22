@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Barras from "../components/Barras.astro";
+import Libros from "../components/Libros.astro";
+import Cierre from "../components/Cierre.astro";
+import publicaciones from "../data/publicaciones.json";
+import congresos from "../data/congresos.json";
+import destacadas from "../data/destacadas.json";
+const tipos = { articulo: "Artículos", revision: "Revisiones", memoria: "Memorias de congreso" } as const;
+const uno = { articulo: "Artículo", revision: "Revisión", memoria: "Memoria de congreso" } as const;
+---
+<Base titulo="Investigación y publicaciones | Cristian F. Rodríguez" descripcion={`${publicaciones.length} publicaciones, capítulos de libro y congresos de Cristian F. Rodríguez en IA, modelado computacional y nanomateriales.`}>
+  <div class="cabecera"><div class="ancho"><h1>Investigación</h1><p>IA, modelado computacional, microfluídica y nanomateriales, casi siempre en equipo.</p></div></div>
+  <div class="banda" style="padding-top:0">
+    <div class="ancho ciencia">
+      <Barras />
+      <ul class="papers">{destacadas.map((p) => <li><p>{p.es}</p><a class="enlace" lang="en" href={p.enlace}>{p.titulo}</a><small>{p.revista}, {p.anio}. {p.citas} citas.</small></li>)}</ul>
+    </div>
+  </div>
+  <section class="banda niebla" id="publicaciones">
+    <div class="ancho">
+      <div class="intro"><h2>{publicaciones.length} publicaciones</h2></div>
+      <div class="filtros" role="group" aria-label="Filtrar por tipo" data-filtros>
+        <button type="button" data-tipo="" aria-pressed="true">Todas</button>
+        {Object.entries(tipos).map(([k, t]) => <button type="button" data-tipo={k} aria-pressed="false">{t} ({publicaciones.filter((p) => p.tipo === k).length})</button>)}
+      </div>
+      <ol class="pubs">
+        {publicaciones.map((p) => (
+          <li data-tipo={p.tipo}><time datetime={String(p.anio)}>{p.anio}</time><div><a lang="en" href={p.enlace}>{p.titulo}</a><span class="dato-pub">{p.revista}. {uno[p.tipo as keyof typeof uno]}.</span></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="banda"><div class="ancho"><h2>Capítulos de libro</h2><Libros /></div></section>
+  <section class="banda" style="padding-top:0">
+    <div class="ancho">
+      <h2 style="margin-bottom:28px">Congresos</h2>
+      <ol class="pubs">{congresos.map((c) => <li><time datetime={String(c.anio)}>{c.anio}</time><div><strong>{c.evento}</strong><span class="dato-pub" lang={c.temaEn ? undefined : "en"}>{c.tema}</span></div></li>)}</ol>
+      <div class="mas claro"><a class="enlace" href="/CV_Cristian_Rodriguez_2025.docx">Descargar hoja de vida (2025, Word)</a></div>
+    </div>
+  </section>
+  <Cierre />
+</Base>
+<script>
+  const botones = [...document.querySelectorAll<HTMLButtonElement>("[data-filtros] button")];
+  const filas = document.querySelectorAll<HTMLElement>("#publicaciones .pubs li");
+  botones.forEach((b) => b.addEventListener("click", () => {
+    botones.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    filas.forEach((f) => (f.hidden = !!b.dataset.tipo && f.dataset.tipo !== b.dataset.tipo));
+  }));
+</script>

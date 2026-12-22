@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:02.600 --> 00:00:08.400
+Imagina que te entregan esta tabla: 200 pacientes y diez mediciones de cada uno.
+
+2
+00:00:08.400 --> 00:00:11.533
+Edad, peso, presión, glucosa, colesterol.
+
+3
+00:00:11.533 --> 00:00:15.867
+Y la pregunta es sencilla: ¿qué tipos de pacientes hay aquí?
+
+4
+00:00:15.867 --> 00:00:17.800
+¿Por dónde empiezas?
+
+5
+00:00:17.833 --> 00:00:20.100
+Lo natural es graficar.
+
+6
+00:00:20.100 --> 00:00:22.567
+IMC contra glucosa, perfecto.
+
+7
+00:00:22.567 --> 00:00:26.867
+Pero con diez variables hay 45 parejas posibles.
+
+8
+00:00:26.867 --> 00:00:32.567
+Nadie interpreta 45 gráficos, y cada uno muestra apenas dos variables a la vez.
+
+9
+00:00:32.600 --> 00:00:35.733
+Ahora mira la matriz de correlación.
+
+10
+00:00:35.733 --> 00:00:37.833
+Hay bloques de color fuerte.
+
+11
+00:00:37.833 --> 00:00:43.833
+El IMC, el perímetro abdominal, los triglicéridos y la glucosa suben y bajan juntos.
+
+12
+00:00:43.833 --> 00:00:47.633
+En el fondo, esas cuatro columnas cuentan la misma historia:
+
+13
+00:00:47.633 --> 00:00:50.633
+cuánto riesgo metabólico tiene la persona.
+
+14
+00:00:50.667 --> 00:00:54.567
+Es como tener cuatro testigos que vieron el mismo accidente.
+
+15
+00:00:54.567 --> 00:00:59.667
+No necesitas cuatro declaraciones completas, necesitas un buen resumen.
+
+16
+00:00:59.667 --> 00:01:02.633
+Eso hace el análisis de componentes principales:
+
+17
+00:01:02.633 --> 00:01:06.133
+toma variables que se repiten entre sí y construye unas pocas
+
+18
+00:01:06.133 --> 00:01:09.667
+variables nuevas que guardan casi toda la información.
+
+19
+00:01:09.700 --> 00:01:12.100
+Con eso ganamos tres cosas.
+
+20
+00:01:12.100 --> 00:01:16.367
+Podemos ver a los 200 pacientes en un solo plano.
+
+21
+00:01:16.367 --> 00:01:20.933
+Quitamos redundancia, algo muy útil si después vamos a hacer una regresión,
+
+22
+00:01:20.933 --> 00:01:25.600
+porque las variables muy correlacionadas se estorban entre sí.
+
+23
+00:01:25.600 --> 00:01:27.567
+Y separamos señal de ruido,
+
+24
+00:01:27.567 --> 00:01:33.133
+porque la variación pequeña y dispersa termina en los últimos componentes.
+
+25
+00:01:33.167 --> 00:01:38.967
+Una idea para llevarse: en PCA, información quiere decir variabilidad.
+
+26
+00:01:38.967 --> 00:01:41.667
+Una variable que no cambia entre pacientes no
+
+27
+00:01:41.667 --> 00:01:44.800
+nos dice nada sobre quién es distinto de quién.
+
+28
+00:01:44.833 --> 00:01:49.800
+Un cuidado desde ya: el PCA no predice ni encuentra causas.
+
+29
+00:01:49.800 --> 00:01:50.900
+Resume.
+
+30
+00:01:50.900 --> 00:01:54.800
+Y para que ese resumen sea justo, primero hay que preparar los datos.
+
+31
+00:01:54.800 --> 00:01:59.700
+De eso trata la próxima cápsula.

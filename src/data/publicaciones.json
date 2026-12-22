@@ -1,0 +1,114 @@
+[
+  {
+    "titulo": "From Physiology to Bioheat Simulation: A Data-Driven Framework for Core Temperature Initialization",
+    "revista": "Heat Transfer, Vol. 55, No. 8, pp. 5198-5228 (Wiley)",
+    "anio": 2026,
+    "tipo": "articulo",
+    "enlace": "https://doi.org/10.1002/htj.70364"
+  },
+  {
+    "titulo": "High-Throughput Microfluidic Synthesis of Biocompatible Carbon-Dot-Loaded Liposomes: Geometry-Dependent Encapsulation and CFD Analysis of Mixing",
+    "revista": "ACS Omega, Vol. 11, No. 20, pp. 29654-29682 (ACS)",
+    "anio": 2026,
+    "tipo": "articulo",
+    "enlace": "https://doi.org/10.1021/acsomega.5c13301"
+  },
+  {
+    "titulo": "From Words to Frameworks: Transformer Models for Metal–Organic Framework Design in Nanotheranostics",
+    "revista": "Journal of Nanotheranostics, Vol. 7, No. 1, p. 3 (MDPI)",
+    "anio": 2026,
+    "tipo": "revision",
+    "enlace": "https://doi.org/10.3390/jnt7010003"
+  },
+  {
+    "titulo": "A mathematical phase field model predicts superparamagnetic nanoparticle accelerated fusion of HeLa spheroids for field guided biofabrication",
+    "revista": "Scientific Reports, Vol. 15, No. 1, p. 19765 (Nature)",
+    "anio": 2025,
+    "tipo": "articulo",
+    "enlace": "https://www.nature.com/articles/s41598-025-04495-2"
+  },
+  {
+    "titulo": "Magnetoliposomes for nanomedicine: synthesis, characterization, and applications in drug, gene, and peptide delivery",
+    "revista": "Expert Opinion on Drug Delivery (Taylor & Francis)",
+    "anio": 2025,
+    "tipo": "revision",
+    "enlace": "https://www.tandfonline.com/doi/abs/10.1080/17425247.2025.2506829"
+  },
+  {
+    "titulo": "Nanotheranostics revolutionizing gene therapy: emerging applications in gene delivery enhancement",
+    "revista": "Journal of Nanotheranostics, Vol. 6, No. 2, p. 10 (MDPI)",
+    "anio": 2025,
+    "tipo": "revision",
+    "enlace": "https://www.mdpi.com/2624-845X/6/2/10"
+  },
+  {
+    "titulo": "Design, characterization, and evaluation of textile systems and coatings for sports use: applications in the design of High-Thermal comfort wearables",
+    "revista": "ACS Omega, Vol. 9, No. 50, pp. 49143-49162 (ACS)",
+    "anio": 2024,
+    "tipo": "articulo",
+    "enlace": "https://pubs.acs.org/doi/full/10.1021/acsomega.4c05600"
+  },
+  {
+    "titulo": "Redefining vascular repair: revealing cellular responses on PEUU—gelatin electrospun vascular grafts for endothelialization and immune responses on in vitro models",
+    "revista": "Frontiers in Bioengineering and Biotechnology, Vol. 12 (Frontiers)",
+    "anio": 2024,
+    "tipo": "articulo",
+    "enlace": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2024.1410863/full"
+  },
+  {
+    "titulo": "Zweifach–fung microfluidic device for efficient microparticle separation: cost-effective fabrication using CO2 laser-ablated PMMA",
+    "revista": "Micromachines, Vol. 15, No. 7, p. 932 (MDPI)",
+    "anio": 2024,
+    "tipo": "articulo",
+    "enlace": "https://www.mdpi.com/2072-666X/15/7/932"
+  },
+  {
+    "titulo": "Enhancing magnetic micro-and nanoparticle separation with a cost-effective microfluidic device fabricated by laser ablation of PMMA",
+    "revista": "Micromachines, Vol. 15, No. 8, p. 1057 (MDPI)",
+    "anio": 2024,
+    "tipo": "articulo",
+    "enlace": "https://www.mdpi.com/2072-666X/15/8/1057"
+  },
+  {
+    "titulo": "The impact of yeast encapsulation in wort fermentation and beer flavor profile",
+    "revista": "Polymers, Vol. 15, No. 7, p. 1742 (MDPI)",
+    "anio": 2023,
+    "tipo": "articulo",
+    "enlace": "https://www.mdpi.com/2073-4360/15/7/1742"
+  },
+  {
+    "titulo": "Breaking the clean room barrier: exploring low-cost alternatives for microfluidic devices",
+    "revista": "Frontiers in Bioengineering and Biotechnology, Vol. 11 (Frontiers)",
+    "anio": 2023,
+    "tipo": "revision",
+    "enlace": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2023.1176557/full"
+  },
+  {
+    "titulo": "Critique–Simulation Apps",
+    "revista": "Education for Chemical Engineers, Vol. 42, pp. 88-89 (Elsevier)",
+    "anio": 2023,
+    "tipo": "articulo",
+    "enlace": "https://doi.org/10.1016/j.ece.2022.11.001"
+  },
+  {
+    "titulo": "Low-cost inertial microfluidic device for microparticle separation: A laser-Ablated PMMA lab-on-a-chip approach without a cleanroom",
+    "revista": "HardwareX, Vol. 16, p. e00493 (Elsevier)",
+    "anio": 2023,
+    "tipo": "articulo",
+    "enlace": "https://www.sciencedirect.com/science/article/pii/S2468067223001001"
+  },
+  {
+    "titulo": "Magnetic torus microreactor as a novel device for sample treatment via solid-phase microextraction coupled to graphite furnace atomic absorption spectroscopy: A route for arsenic pre-concentration",
+    "revista": "Molecules, Vol. 27, No. 19, p. 6198 (MDPI)",
+    "anio": 2022,
+    "tipo": "articulo",
+    "enlace": "https://www.mdpi.com/1420-3049/27/19/6198"
+  },
+  {
+    "titulo": "In silico study of spheroids fusion through magnetic field gradients",
+    "revista": "2021 IEEE 2nd international congress of biomedical engineering and bioengineering (CI-IB&BI), pp. 1-9 (IEEE)",
+    "anio": 2021,
+    "tipo": "memoria",
+    "enlace": "https://ieeexplore.ieee.org/document/9626089"
+  }
+]

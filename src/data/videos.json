@@ -1,0 +1,11 @@
+[
+  { "id": "que-es-el-bootstrap", "titulo": "¿Qué es el bootstrap?", "duracion": "1:00", "tema": "Incertidumbre", "nota": "Un promedio solo es una apuesta. Así se construye un intervalo para saber cuánto confiar." },
+  { "id": "para-que-sirve-el-pca", "titulo": "¿Para qué sirve el PCA?", "duracion": "2:00", "tema": "Muchas variables", "nota": "Doscientos pacientes, diez mediciones y una sola imagen que los resume.", "subtitulos": true },
+  { "id": "respuesta-a-cuerpo-extrano", "titulo": "¿Qué hace el cuerpo con un implante?", "duracion": "3:14", "tema": "Biomateriales", "nota": "De las primeras proteínas a la cápsula, la historia completa.", "subtitulos": true },
+  { "id": "como-leer-un-biplot", "titulo": "¿Cómo se lee un biplot?", "duracion": "2:37", "tema": "Muchas variables", "nota": "Qué dicen las flechas, qué dicen los puntos y cuáles son las trampas.", "subtitulos": true },
+  { "id": "cuando-confiar-en-el-bootstrap", "titulo": "¿Cuándo puedes confiar en el bootstrap?", "duracion": "0:53", "tema": "Incertidumbre", "nota": "No supone normalidad, pero sí otras cosas." },
+  { "id": "pca-mca-o-famd", "titulo": "¿PCA, MCA o FAMD?", "duracion": "1:56", "tema": "Muchas variables", "nota": "La técnica depende del tipo de variables que tienes.", "subtitulos": true },
+  { "id": "cuantos-componentes", "titulo": "¿Con cuántos componentes me quedo?", "duracion": "2:26", "tema": "Muchas variables", "nota": "Tres criterios, tres respuestas distintas y cómo decidir.", "subtitulos": true },
+  { "id": "mas-remuestras-no-es-mas-datos", "titulo": "¿Más remuestras son más datos?", "duracion": "1:01", "tema": "Incertidumbre", "nota": "La diferencia entre tener más pacientes y sacar más muestras de los mismos." },
+  { "id": "disenar-la-superficie", "titulo": "¿Cómo se diseña un material que el cuerpo acepte?", "duracion": "3:08", "tema": "Biomateriales", "nota": "Química, topografía y péptidos para cambiar la respuesta inmune.", "subtitulos": true }
+]

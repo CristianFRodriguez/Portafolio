@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { fotos, logos } from "../lib";
+interface Props { caso: CollectionEntry<"casos">; enlazada?: boolean }
+const { caso, enlazada = true } = Astro.props;
+const d = caso.data;
+const gafas = caso.id === "gafas-con-ia";
+const Tag = enlazada ? "a" : "div";
+const tono = d.foto ? "con-foto" : gafas ? "negra" : !d.logo ? "amarilla letra" : d.dato ? "" : "letra";
+---
+<Tag class:list={["pieza", tono]} href={enlazada ? `/casos/${caso.id}/` : undefined} style={`view-transition-name:caso-${caso.id}`}>
+  {d.foto && <Image src={fotos[d.foto]} alt={d.fotoAlt ?? ""} widths={[449]} quality={85} />}
+  {d.logo && <Image class="logo" src={logos[d.logo]} alt={d.quien} height={124} />}
+  {!d.logo && !d.foto && <span class="quien">{d.quien}</span>}
+  {d.dato && <div><span class="cifra">{gafas ? d.dato : <span class="marca">{d.dato}</span>}</span><small style="display:block;margin-top:14px">{d.datoTexto}</small></div>}
+  {gafas && <div class="puntos" aria-hidden="true">{Array.from({ length: 100 }, () => <i />)}</div>}
+  {enlazada && <div class="pie">
+    {d.foto && <span class="quien">{d.quien}</span>}
+    <h3>{d.titulo}</h3>
+    <p>{d.resumen}</p>
+  </div>}
+</Tag>

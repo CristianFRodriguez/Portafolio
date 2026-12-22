@@ -1,0 +1,129 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Portada from "../components/Portada.astro";
+import Pieza from "../components/Pieza.astro";
+import Videos from "../components/Videos.astro";
+import Barras from "../components/Barras.astro";
+import Libros from "../components/Libros.astro";
+import Cierre from "../components/Cierre.astro";
+import listaLogos from "../data/logos.json";
+import scholar from "../data/scholar.json";
+import publicaciones from "../data/publicaciones.json";
+import capitulos from "../data/capitulos.json";
+import destacadas from "../data/destacadas.json";
+import posts from "../data/posts.json";
+import curso from "../data/curso.json";
+import { LINKEDIN, fechaScholar, logos } from "../lib";
+
+const casos = (await getCollection("casos")).sort((a, b) => a.data.orden - b.data.orden);
+const cifras = [
+  [scholar.citas, "citas en Google Scholar"],
+  [publicaciones.length, "publicaciones científicas"],
+  [capitulos.length, "capítulos de libro con Elsevier y CRC Press"],
+  [5484, "seguidores en LinkedIn"],
+] as const;
+const servicios = [
+  { nombre: "Formación para equipos", quien: "Áreas de talento y de tecnología que quieren llevar la IA al trabajo diario.", recibe: "Un programa a la medida en IA generativa, analítica, agentes y gobernanza." },
+  { nombre: "Conferencias y paneles", quien: "Eventos, empresas y universidades que necesitan hablar de IA sin humo.", recibe: "IA explicada con claridad, con ejemplos y con evidencia." },
+  { nombre: "Consultoría en datos e IA", quien: "Equipos con un problema concreto y datos por aprovechar.", recibe: "Un camino del problema al prototipo, con validación estadística." },
+];
+---
+<Base titulo="Cristian F. Rodríguez | Formación en IA para empresas" descripcion="Profesor de Uniandes. Formación, conferencias y consultoría en inteligencia artificial y datos para empresas, con el rigor de la investigación." alterna>
+  <Portada />
+
+  <section class="logos" aria-labelledby="t-logos">
+    <div class="ancho">
+      <p id="t-logos">Organizaciones con las que he trabajado en IA y datos</p>
+      <ul>{listaLogos.map((l) => <li><Image src={logos[l.id]} alt={l.nombre} height={160} style={`--e:${l.escala}`} /></li>)}</ul>
+    </div>
+  </section>
+
+  {curso.activo && curso.fechaCierre && (
+    <section class="curso" data-cierra={curso.fechaCierre} hidden>
+      <div class="ancho"><div><h2>{curso.nombre}</h2><p>{curso.descripcion}</p></div><a class="boton tinta" href={curso.enlace}>Inscribirme</a></div>
+    </section>
+  )}
+
+  <section class="cifras" aria-label="Cifras">
+    <div class="ancho">
+      <dl>{cifras.map(([n, t]) => <div><dt>{t}</dt><dd data-cuenta={n}>{n.toLocaleString("es-CO", { useGrouping: true })}</dd></div>)}</dl>
+      <p class="fuente">Citas según Google Scholar, {fechaScholar("es-CO")}.</p>
+    </div>
+  </section>
+
+  <section class="banda" id="formacion">
+    <div class="ancho">
+      <div class="intro"><h2>Tres formas de trabajar juntos</h2></div>
+      <ul class="servicios">
+        {servicios.map((s) => (
+          <li><h3>{s.nombre}</h3><p><strong style="color:var(--tinta)">Para quién</strong>{s.quien}</p><p><strong style="color:var(--tinta)">Qué recibes</strong>{s.recibe}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="banda niebla" id="casos">
+    <div class="ancho">
+      <div class="intro"><h2>En el aula y fuera de ella</h2><p>Qué reto había, qué hicimos y qué quedó.</p></div>
+      <div class="mosaico">{casos.map((c) => <Pieza caso={c} />)}</div>
+    </div>
+  </section>
+
+  <section class="banda oscura" id="videos">
+    <div class="ancho">
+      <div class="intro"><h2>Conceptos difíciles, explicados en minutos</h2><p>Estadística, datos y biomateriales en videos cortos.</p></div>
+      <Videos limite={6} destacar />
+      <div class="mas"><a class="enlace" href="/videos/">Ver todos los videos</a><small>Narración generada con IA a partir de mi voz.</small></div>
+    </div>
+  </section>
+
+  <section class="banda" id="ciencia">
+    <div class="ancho">
+      <div class="intro"><h2>La ciencia detrás</h2><p>Investigo IA, modelos matemáticos y nanomateriales. Tres trabajos, contados en una frase.</p></div>
+      <div class="ciencia">
+        <Barras />
+        <ul class="papers">
+          {destacadas.map((p) => (
+            <li><p>{p.es}</p><a class="enlace" lang="en" href={p.enlace}>{p.titulo}</a><small>{p.revista}, {p.anio}. {p.citas} citas.</small></li>
+          ))}
+        </ul>
+      </div>
+      <div class="subt"><h3>También escribo capítulos de libro</h3><Libros /></div>
+      <div class="mas claro"><a class="enlace" href="/investigacion/">Ver toda la investigación</a></div>
+    </div>
+  </section>
+
+  <section class="banda niebla" id="linkedin">
+    <div class="ancho social">
+      <div><h2>Lo que cuento en LinkedIn</h2><a class="boton tinta" href={LINKEDIN}>Seguir en LinkedIn</a></div>
+      <div>{posts.map((p) => <><blockquote>{p.texto}</blockquote><a class="enlace" href={p.enlace}>Leer la publicación</a></>)}</div>
+    </div>
+  </section>
+
+  <Cierre foto />
+</Base>
+<script>
+  const franja = document.querySelector<HTMLElement>("[data-cierra]");
+  if (franja) franja.hidden = Date.now() > new Date(`${franja.dataset.cierra}T23:59:59-05:00`).getTime();
+
+  const numeros = document.querySelectorAll<HTMLElement>("[data-cuenta]");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ver = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      ver.unobserve(e.target);
+      const el = e.target as HTMLElement;
+      const fin = Number(el.dataset.cuenta);
+      const texto = el.textContent!;
+      const inicio = performance.now();
+      const paso = (t: number) => {
+        const p = Math.min((t - inicio) / 1200, 1);
+        el.textContent = p < 1 ? Math.round(fin * (1 - (1 - p) ** 3)).toLocaleString("es-CO") : texto;
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }), { threshold: 0.6 });
+    numeros.forEach((n) => ver.observe(n));
+  }
+</script>

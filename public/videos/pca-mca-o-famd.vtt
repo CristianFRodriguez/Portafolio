@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:02.600 --> 00:00:04.467
+Ahora llega una encuesta.
+
+2
+00:00:04.467 --> 00:00:05.600
+¿Fuma?
+
+3
+00:00:05.600 --> 00:00:07.633
+¿Qué régimen de salud tiene?
+
+4
+00:00:07.633 --> 00:00:09.200
+¿Hace ejercicio?
+
+5
+00:00:09.200 --> 00:00:11.033
+¿Hasta qué nivel estudió?
+
+6
+00:00:11.033 --> 00:00:12.733
+Todo son categorías.
+
+7
+00:00:12.733 --> 00:00:14.767
+¿Le aplico un PCA?
+
+8
+00:00:14.800 --> 00:00:16.000
+No.
+
+9
+00:00:16.000 --> 00:00:19.967
+El PCA trabaja con promedios, varianzas y distancias en línea recta,
+
+10
+00:00:19.967 --> 00:00:23.400
+y esas cuentas no tienen sentido con categorías.
+
+11
+00:00:23.400 --> 00:00:27.133
+¿Cuál es el promedio entre exfumador y subsidiado?
+
+12
+00:00:27.133 --> 00:00:32.067
+Codificar las categorías como 1, 2 y 3 tampoco arregla nada:
+
+13
+00:00:32.067 --> 00:00:35.600
+le inventa un orden y unas distancias que no existen.
+
+14
+00:00:35.633 --> 00:00:39.667
+La regla general es sencilla y depende del tipo de variable.
+
+15
+00:00:39.667 --> 00:00:42.600
+Si todas son numéricas, PCA.
+
+16
+00:00:42.600 --> 00:00:47.800
+Si todas son categóricas, análisis de correspondencias múltiples, o MCA.
+
+17
+00:00:47.800 --> 00:00:52.833
+Si hay una mezcla, por ejemplo edad e IMC junto con tabaquismo y régimen,
+
+18
+00:00:52.833 --> 00:00:56.900
+análisis factorial de datos mixtos, o FAMD.
+
+19
+00:00:56.933 --> 00:00:59.000
+Hay casos borde.
+
+20
+00:00:59.000 --> 00:01:02.333
+Las variables ordinales, como una escala de uno a cinco,
+
+21
+00:01:02.333 --> 00:01:04.867
+se pueden tratar como numéricas si tienen varios
+
+22
+00:01:04.867 --> 00:01:09.200
+niveles y se reparten de forma más o menos simétrica.
+
+23
+00:01:09.200 --> 00:01:11.567
+Si no, mejor como categorías.
+
+24
+00:01:11.567 --> 00:01:14.133
+También se puede pasar una numérica a rangos,
+
+25
+00:01:14.133 --> 00:01:17.600
+como edad en grupos, para meterla en un MCA.
+
+26
+00:01:17.600 --> 00:01:20.233
+Se puede, pero se pierde información.
+
+27
+00:01:20.267 --> 00:01:23.767
+Dos primos que vale la pena conocer de nombre.
+
+28
+00:01:23.767 --> 00:01:29.300
+Si solo tienes dos variables categóricas, el análisis de correspondencias simple.
+
+29
+00:01:29.300 --> 00:01:32.133
+Y si tus variables vienen en grupos, como clínicas,
+
+30
+00:01:32.133 --> 00:01:36.800
+hábitos y condiciones sociales, el análisis factorial múltiple.
+
+31
+00:01:36.833 --> 00:01:40.400
+Lo bonito es que las tres son la misma familia.
+
+32
+00:01:40.400 --> 00:01:45.133
+Todas buscan pocos ejes que resuman la mayor información posible.
+
+33
+00:01:45.133 --> 00:01:49.200
+Lo que cambia es cómo miden qué tan distintos son dos pacientes.
+
+34
+00:01:49.200 --> 00:01:55.667
+En la próxima cápsula vemos el MCA paso a paso.

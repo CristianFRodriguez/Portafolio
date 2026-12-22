@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:02.600 --> 00:00:04.567
+Tenemos diez componentes.
+
+2
+00:00:04.567 --> 00:00:07.200
+Si me quedo con los diez, no resumí nada.
+
+3
+00:00:07.200 --> 00:00:10.133
+Si me quedo con uno, quizás pierdo demasiado.
+
+4
+00:00:10.133 --> 00:00:11.633
+¿Cuántos guardo?
+
+5
+00:00:11.633 --> 00:00:14.000
+Hay tres criterios clásicos.
+
+6
+00:00:14.033 --> 00:00:17.067
+El primero es el criterio de Kaiser:
+
+7
+00:00:17.067 --> 00:00:21.267
+quedarse con los componentes cuyo valor propio sea mayor que uno.
+
+8
+00:00:21.267 --> 00:00:23.000
+La lógica es bonita.
+
+9
+00:00:23.000 --> 00:00:26.567
+Cada variable estandarizada aporta una unidad de varianza,
+
+10
+00:00:26.567 --> 00:00:29.000
+así que un componente con valor propio mayor
+
+11
+00:00:29.000 --> 00:00:32.200
+que uno resume más que una variable sola.
+
+12
+00:00:32.200 --> 00:00:38.167
+Aquí pasan tres: 3,9, 1,8 y 1,1.
+
+13
+00:00:38.167 --> 00:00:41.500
+Ojo: solo aplica con datos estandarizados,
+
+14
+00:00:41.500 --> 00:00:45.767
+y con muchas variables tiende a quedarse con demasiados.
+
+15
+00:00:45.800 --> 00:00:48.767
+El segundo es la varianza acumulada.
+
+16
+00:00:48.767 --> 00:00:52.500
+Vamos sumando el porcentaje de cada componente hasta llegar a un umbral,
+
+17
+00:00:52.500 --> 00:00:56.233
+usualmente entre 70 y 80 %.
+
+18
+00:00:56.233 --> 00:01:04.667
+Con dos componentes llevamos 57 %, con tres 68 % y con cuatro 76 %.
+
+19
+00:01:04.667 --> 00:01:07.433
+Este criterio nos pide cuatro.
+
+20
+00:01:07.433 --> 00:01:11.400
+El umbral depende del campo: en ciencias sociales a veces se acepta menos,
+
+21
+00:01:11.400 --> 00:01:14.400
+en datos de laboratorio se espera más.
+
+22
+00:01:14.433 --> 00:01:19.200
+El tercero es el codo, o gráfico de sedimentación de Cattell.
+
+23
+00:01:19.200 --> 00:01:22.133
+Graficamos los valores propios en orden y buscamos
+
+24
+00:01:22.133 --> 00:01:25.333
+el punto donde la caída se vuelve plana.
+
+25
+00:01:25.333 --> 00:01:30.000
+Lo que queda después del codo es como escombro al pie de una montaña.
+
+26
+00:01:30.000 --> 00:01:33.500
+Aquí el quiebre fuerte está después del segundo.
+
+27
+00:01:33.500 --> 00:01:35.500
+El codo dice dos.
+
+28
+00:01:35.533 --> 00:01:40.633
+Kaiser dice tres, la varianza acumulada dice cuatro y el codo dice dos.
+
+29
+00:01:40.633 --> 00:01:43.900
+Esto pasa todo el tiempo y es normal.
+
+30
+00:01:43.900 --> 00:01:47.267
+Los criterios son guías, no un veredicto.
+
+31
+00:01:47.267 --> 00:01:53.633
+La pregunta que desempata es: ¿puedo ponerle nombre a cada componente que me quedo?
+
+32
+00:01:53.633 --> 00:01:58.267
+Un componente que no sabes interpretar no te ayuda a explicar nada.
+
+33
+00:01:58.300 --> 00:02:02.700
+Si quieres un criterio más sólido, existe el análisis paralelo de Horn.
+
+34
+00:02:02.700 --> 00:02:07.367
+Compara tus valores propios con los que saldrían de datos al azar del mismo tamaño,
+
+35
+00:02:07.367 --> 00:02:09.667
+y solo guarda los que les ganan.
+
+36
+00:02:09.700 --> 00:02:13.033
+En nuestro caso vamos a trabajar con dos para dibujar el mapa,
+
+37
+00:02:13.033 --> 00:02:15.767
+y vamos a reportar el tercero.
+
+38
+00:02:15.767 --> 00:02:19.967
+En la próxima cápsula le ponemos nombre a esos componentes con las cargas,
+
+39
+00:02:19.967 --> 00:02:25.733
+y ubicamos a cada paciente con los scores.

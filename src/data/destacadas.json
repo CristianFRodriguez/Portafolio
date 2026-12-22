@@ -1,0 +1,11 @@
+[
+  { "titulo": "From Words to Frameworks: Transformer Models for Metal-Organic Framework Design in Nanotheranostics", "revista": "Journal of Nanotheranostics", "anio": 2026, "citas": 8, "enlace": "https://doi.org/10.3390/jnt7010003",
+    "es": "Cómo los Transformers, la misma familia de modelos que está detrás de los chatbots, ayudan a diseñar materiales para diagnosticar y tratar enfermedades.",
+    "en": "How Transformer models, the family behind today's chatbots, help design materials that diagnose and treat disease." },
+  { "titulo": "Breaking the clean room barrier: exploring low-cost alternatives for microfluidic devices", "revista": "Frontiers in Bioengineering and Biotechnology", "anio": 2023, "citas": 78, "enlace": "https://doi.org/10.3389/fbioe.2023.1176557",
+    "es": "Qué opciones de bajo costo hay para fabricar laboratorios en miniatura sin depender de un cuarto limpio.",
+    "en": "Low-cost ways to build miniature laboratories without access to a clean room." },
+  { "titulo": "A mathematical phase field model predicts superparamagnetic nanoparticle accelerated fusion of HeLa spheroids for field guided biofabrication", "revista": "Scientific Reports", "anio": 2025, "citas": 13, "enlace": "https://doi.org/10.1038/s41598-025-04495-2",
+    "es": "Un modelo matemático que predice cómo se unen grupos de células cuando un campo magnético las ayuda.",
+    "en": "A mathematical model that predicts how clusters of cells fuse when a magnetic field helps them." }
+]

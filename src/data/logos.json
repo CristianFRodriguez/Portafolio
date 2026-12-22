@@ -1,0 +1,8 @@
+[
+  { "id": "ecopetrol", "nombre": "Ecopetrol", "escala": 1.1 },
+  { "id": "davivienda", "nombre": "Davivienda", "escala": 1.35 },
+  { "id": "bbva", "nombre": "BBVA", "escala": 0.8 },
+  { "id": "contraloria", "nombre": "Contraloría General de la República", "escala": 1 },
+  { "id": "rama-judicial", "nombre": "Rama Judicial, Consejo Superior de la Judicatura", "escala": 1.05 },
+  { "id": "vic-uniandes", "nombre": "Vicerrectoría de Investigación y Creación, Uniandes", "escala": 1.6 }
+]

@@ -1,0 +1,22 @@
+---
+import scholar from "../data/scholar.json";
+import { fechaScholar } from "../lib";
+const { en = false } = Astro.props;
+const max = Math.max(...scholar.porAno.map((a) => a.citations));
+const ultimo = scholar.porAno.at(-1)!.year;
+---
+<div class="grafico">
+  <h3>{en ? "Citations per year" : "Citas por año"}</h3>
+  <ol class="barras" data-barras>
+    {scholar.porAno.map((a, n) => <li style={`--v:${a.citations / max};--n:${n}`}><b>{a.citations}<span class="oculto"> {en ? "in" : "en"} {a.year}</span></b><i></i></li>)}
+  </ol>
+  <div class="anios" aria-hidden="true">{scholar.porAno.map((a) => <span>{a.year}</span>)}</div>
+  <p class="fuente">{en ? `${scholar.citas} citations in total, h-index ${scholar.h}.` : `${scholar.citas} citas en total, índice h ${scholar.h}.`} <a href={scholar.fuente}>Google Scholar</a>, {fechaScholar(en ? "en-US" : "es-CO")}{en ? `. ${ultimo} is not over yet.` : `. El ${ultimo} aún no termina.`}</p>
+</div>
+<script>
+  const barras = document.querySelector("[data-barras]")!;
+  const ver = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { barras.classList.add("entra"); ver.disconnect(); }
+  }, { threshold: 0.35 });
+  ver.observe(barras);
+</script>

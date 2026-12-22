@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:02.600 --> 00:00:07.700
+Este es el gráfico más famoso del PCA y también el más mal leído.
+
+2
+00:00:07.700 --> 00:00:13.233
+Vamos a armarlo por partes: primero las flechas, después los puntos.
+
+3
+00:00:13.267 --> 00:00:17.433
+Las flechas son las variables, en el círculo de correlaciones.
+
+4
+00:00:17.433 --> 00:00:21.800
+El ángulo entre dos flechas aproxima su correlación.
+
+5
+00:00:21.800 --> 00:00:27.433
+Si apuntan casi igual, como IMC y perímetro, están muy correlacionadas.
+
+6
+00:00:27.433 --> 00:00:31.200
+Si forman un ángulo recto, no tienen relación.
+
+7
+00:00:31.200 --> 00:00:33.100
+Si apuntan en sentidos opuestos,
+
+8
+00:00:33.100 --> 00:00:37.267
+como triglicéridos y HDL, la correlación es negativa.
+
+9
+00:00:37.300 --> 00:00:39.233
+La longitud importa.
+
+10
+00:00:39.233 --> 00:00:42.867
+Como vimos con el cos², una flecha que llega al borde
+
+11
+00:00:42.867 --> 00:00:47.067
+del círculo está bien representada en este plano.
+
+12
+00:00:47.067 --> 00:00:50.033
+Los ángulos entre flechas cortas no se leen,
+
+13
+00:00:50.033 --> 00:00:54.033
+porque esas variables viven sobre todo en otras dimensiones.
+
+14
+00:00:54.067 --> 00:00:56.500
+Y la dirección respecto a los ejes dice
+
+15
+00:00:56.500 --> 00:00:59.400
+con qué componente se relaciona cada variable.
+
+16
+00:00:59.400 --> 00:01:03.067
+Una flecha casi horizontal habla del primer componente.
+
+17
+00:01:03.067 --> 00:01:05.967
+Una casi vertical habla del segundo.
+
+18
+00:01:06.000 --> 00:01:08.900
+Ahora encima ponemos a los pacientes.
+
+19
+00:01:08.900 --> 00:01:10.267
+Para leer a una persona,
+
+20
+00:01:10.267 --> 00:01:15.533
+la proyectamos en perpendicular sobre la dirección de una flecha.
+
+21
+00:01:15.533 --> 00:01:17.767
+Si cae lejos hacia donde apunta la flecha,
+
+22
+00:01:17.767 --> 00:01:21.733
+tiene un valor alto en esa variable frente al promedio.
+
+23
+00:01:21.733 --> 00:01:25.567
+Si cae hacia el lado contrario, está por debajo.
+
+24
+00:01:25.567 --> 00:01:30.000
+Don Jorge cae lejos en la dirección del IMC y del perímetro:
+
+25
+00:01:30.000 --> 00:01:32.767
+está muy por encima del promedio en ambas.
+
+26
+00:01:32.767 --> 00:01:36.567
+Y el centro del gráfico sigue siendo el paciente promedio.
+
+27
+00:01:36.600 --> 00:01:39.767
+Con 200 puntos el gráfico se vuelve una nube.
+
+28
+00:01:39.767 --> 00:01:45.300
+Ayuda mucho colorear por un grupo, por ejemplo sexo o régimen, y agregar elipses.
+
+29
+00:01:45.300 --> 00:01:48.600
+Así se ve si los grupos se separan sobre algún eje.
+
+30
+00:01:48.633 --> 00:01:50.600
+Y ahora las trampas.
+
+31
+00:01:50.600 --> 00:01:54.300
+Uno: el biplot solo muestra lo que cabe en el plano.
+
+32
+00:01:54.300 --> 00:02:00.700
+Si los dos ejes explican el 57 %, hay un 43 % que no estás viendo.
+
+33
+00:02:00.700 --> 00:02:05.933
+Dos: no leas flechas cortas ni puntos con cos² bajo.
+
+34
+00:02:05.933 --> 00:02:11.200
+Tres: no midas la distancia entre un punto y la punta de una flecha;
+
+35
+00:02:11.200 --> 00:02:13.567
+las flechas y los puntos están en escalas
+
+36
+00:02:13.567 --> 00:02:17.100
+distintas y se reescalan para que quepan juntos.
+
+37
+00:02:17.100 --> 00:02:23.067
+Cuatro: los signos son arbitrarios, así que el mapa puede salir en espejo.
+
+38
+00:02:23.100 --> 00:02:26.133
+Hasta aquí, todas nuestras variables eran numéricas.
+
+39
+00:02:26.133 --> 00:02:30.300
+Pero ¿qué pasa con fumador, régimen de salud o nivel educativo?
+
+40
+00:02:30.300 --> 00:02:36.600
+Ahí entran el MCA y el FAMD.

@@ -1,0 +1,11 @@
+---
+import capitulos from "../data/capitulos.json";
+---
+<div class="libros">
+  {capitulos.map((c) => (
+    <a class="libro" href={c.enlace}>
+      <h4 lang="en">{c.titulo}</h4>
+      <p><span lang="en">{c.libro}</span><br />{c.editorial}, {c.anio}, pp. {c.paginas}</p>
+    </a>
+  ))}
+</div>
