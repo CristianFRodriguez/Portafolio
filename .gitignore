@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Material de trabajo y notas internas
+_material/
+PLAN_REDISENO_WEB.md
+PENDIENTES.md

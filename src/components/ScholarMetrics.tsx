@@ -3,6 +3,9 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell,
 } from "recharts";
 
+import { scholar, scholarDate } from "@/data/scholar";
+import { publicationCount } from "@/data/publicaciones";
+
 interface ScholarMetricsProps {
   publications?: number;
   citations?: number;
@@ -82,17 +85,12 @@ const CustomTooltip = ({ active, payload }: any) => {
 const BAR_COLORS = ["#6366f1", "#818cf8", "#0ea5e9", "#38bdf8"];
 
 export const ScholarMetrics = ({
-  publications = 14,
-  citations = 239,
-  hIndex = 10,
-  i10Index = 10,
-  byYear = [
-    { year: 2023, citations: 22 },
-    { year: 2024, citations: 61 },
-    { year: 2025, citations: 97 },
-    { year: 2026, citations: 50 },
-  ],
-  scholarUrl = "https://scholar.google.com/citations?user=ZtjgHeMAAAAJ&hl=en",
+  publications = publicationCount,
+  citations = scholar.citas,
+  hIndex = scholar.h,
+  i10Index = scholar.i10,
+  byYear = scholar.porAno,
+  scholarUrl = scholar.fuente,
 }: ScholarMetricsProps) => {
   return (
     <section
@@ -129,7 +127,7 @@ export const ScholarMetrics = ({
               className="text-[14px] mt-1"
               style={{ color: "rgba(255,255,255,0.4)" }}
             >
-              Metrics sourced from Google Scholar · Updated 2026
+              Citations and indices from Google Scholar, {scholarDate}
             </p>
           </div>
           <a

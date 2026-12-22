@@ -215,7 +215,6 @@ export const CoursesTeaching = () => {
 
                     {/* University Badge */}
                     <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-                      <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "#fbbf24" }}>QS #212</span>
                       <span className="text-[10px]" style={{ color: "rgba(255,255,255,0.4)" }}>Universidad de los Andes</span>
                     </div>
                   </CardContent>

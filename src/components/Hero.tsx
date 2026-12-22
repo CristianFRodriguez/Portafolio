@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { GraduationCap, Linkedin, Mail, Menu, X } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.jpg";
+import { scholar, scholarDate } from "@/data/scholar";
+import { publicationCount } from "@/data/publicaciones";
 
 const NAV_LINKS = [
   { label: "Career",   href: "#timeline",     id: "timeline"    },
@@ -405,9 +407,9 @@ export const Hero = () => {
 
               {/* Stats row */}
               <div className="flex flex-wrap gap-2 pt-1">
-                <StatBadge value="239" label="Citations" />
-                <StatBadge value="h:10" label="h-index" />
-                <StatBadge value="14" label="Papers" />
+                <StatBadge value={String(scholar.citas)} label="Citations" />
+                <StatBadge value={`h:${scholar.h}`} label="h-index" />
+                <StatBadge value={String(publicationCount)} label="Publications" />
                 <StatBadge value="4.9/5" label="Teaching" />
               </div>
 
@@ -421,11 +423,11 @@ export const Hero = () => {
                 </span>
                 <span style={{ color: "rgba(255,255,255,0.15)" }} className="text-xs">·</span>
                 <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.3)" }}>
-                  Universidad de los Andes QS #212
+                  Universidad de los Andes
                 </span>
                 <span style={{ color: "rgba(255,255,255,0.15)" }} className="text-xs">·</span>
                 <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.3)" }}>
-                  14 Papers · 239 Citations · h-index 10
+                  {scholar.citas} Citations · h-index {scholar.h} · Google Scholar, {scholarDate}
                 </span>
               </div>
 

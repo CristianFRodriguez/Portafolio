@@ -1,3 +1,4 @@
+import { journalArticleCount } from "@/data/publicaciones";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -59,14 +60,14 @@ const events: TimelineEvent[] = [
     title: "Instructor Professor",
     institution: "Universidad de los Andes",
     location: "Department of Biomedical Engineering",
-    shortDescription: "Teaching evaluation 4.9/5.0 — among the highest in the Faculty of Engineering. Teaching 5 courses across Artificial Intelligence, Biostatistics, Bionanotechnology, Bioprinting, and Biomaterials. 9 journal publications and 3 book chapters.",
+    shortDescription: `Teaching evaluation 4.9/5.0 — among the highest in the Faculty of Engineering. Teaching 5 courses across Artificial Intelligence, Biostatistics, Bionanotechnology, Bioprinting, and Biomaterials. ${journalArticleCount} journal articles and 3 book chapters.`,
     featuredStat: {
       value: "4.9 / 5.0",
       label: "teaching evaluation — Faculty of Engineering",
       tags: ["Biostatistics", "Modeling", "Artificial Intelligence", "Bionanotechnology"],
       stats: [
         { value: "4.9 / 5.0", label: "Teaching Evaluation" },
-        { value: "9", label: "Paper Publications" },
+        { value: String(journalArticleCount), label: "Journal Articles" },
         { value: "3", label: "Book Chapters" },
       ],
     },
@@ -103,10 +104,6 @@ const events: TimelineEvent[] = [
           {
             text: "Expert Opinion on Drug Delivery (2025) – Magnetoliposomes for nanomedicine.",
             link: { label: "View Paper", url: "https://doi.org/10.1080/17425247.2025.2506829" },
-          },
-          {
-            text: "RSC Drug Delivery & Biomolecular Technologies (2025) – Nanocarrier design for targeted drug delivery.",
-            link: { label: "View Paper", url: "https://doi.org/10.1039/D4BM01361A" },
           },
           {
             text: "Book Chapter (Taylor & Francis, 2025) – Carbon-Based Nanocarriers.",
@@ -189,19 +186,19 @@ const events: TimelineEvent[] = [
         items: [
           {
             text: "Frontiers in Bioengineering & Biotechnology (2024) — Redefining vascular repair: PEUU–gelatin electrospun vascular grafts",
-            link: { label: "View Paper", url: "https://doi.org/10.3389/fbioe.2024.1369550" },
+            link: { label: "View Paper", url: "https://doi.org/10.3389/fbioe.2024.1410863" },
           },
           {
             text: "Micromachines (2024) — Zweifach–Fung microfluidic device for efficient microparticle separation",
-            link: { label: "View Paper", url: "https://doi.org/10.3390/mi15091121" },
+            link: { label: "View Paper", url: "https://doi.org/10.3390/mi15070932" },
           },
           {
-            text: "Micromachines (2024) — Magnetic-field-enhanced microfluidic separation for biosensing",
-            link: { label: "View Paper", url: "https://doi.org/10.3390/mi15111299" },
+            text: "Micromachines (2024) — Magnetic micro- and nanoparticle separation in a laser-ablated PMMA microfluidic device",
+            link: { label: "View Paper", url: "https://doi.org/10.3390/mi15081057" },
           },
           {
-            text: "ACS Omega (2024) — Textile systems and coatings for sports use in biomedical devices",
-            link: { label: "View Paper", url: "https://doi.org/10.1021/acsomega.4c07266" },
+            text: "ACS Omega (2024) — Textile systems and coatings for high thermal comfort sports wearables",
+            link: { label: "View Paper", url: "https://doi.org/10.1021/acsomega.4c05600" },
           },
         ],
       },
@@ -268,11 +265,11 @@ const events: TimelineEvent[] = [
         icon: "BookOpenCheck",
         items: [
           {
-            text: "Molecules (2022): Study of Spheroids Fusion via Multiphysics Simulations",
+            text: "Molecules (2022): Magnetic torus microreactor for sample treatment via solid-phase microextraction",
             link: { label: "View Paper", url: "https://doi.org/10.3390/molecules27196198" },
           },
           {
-            text: "Polymers (2023): Low-Cost Microfluidic Devices for Biomedical Applications",
+            text: "Polymers (2023): Impact of yeast encapsulation in wort fermentation and beer flavor profile",
             link: { label: "View Paper", url: "https://doi.org/10.3390/polym15071742" },
           },
           {
@@ -280,7 +277,7 @@ const events: TimelineEvent[] = [
             link: { label: "View Paper", url: "https://doi.org/10.3389/fbioe.2023.1176557" },
           },
           {
-            text: "Education for Chemical Engineers (2022): Critique: Simulation Apps",
+            text: "Education for Chemical Engineers (2023): Critique: Simulation Apps",
             link: { label: "View Paper", url: "https://doi.org/10.1016/j.ece.2022.11.001" },
           },
         ],
@@ -301,7 +298,6 @@ const events: TimelineEvent[] = [
       "4 peer-reviewed publications + 3 international conference presentations",
     ],
     logo: uniandesLogo,
-    ranking: "QS #212",
   },
   {
     id: "admin",
@@ -401,7 +397,6 @@ const events: TimelineEvent[] = [
     ],
     highlights: ["Teaching Assistant", "Scholarship Recipient"],
     logo: uniandesLogo,
-    ranking: "QS #212",
   },
 ];
 
