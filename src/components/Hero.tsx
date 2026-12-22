@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { GraduationCap, Linkedin, Mail, Menu, X } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.jpg";
 import { scholar, scholarDate } from "@/data/scholar";
@@ -79,21 +78,6 @@ const Navbar = () => {
             )}
           </a>
         ))}
-        <Button
-          size="sm"
-          className="text-xs px-5 rounded-full h-8 ml-2 font-semibold border-0"
-          style={{ background: "linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%)" }}
-          onClick={() => {
-            const link = document.createElement("a");
-            link.href = "/CV_Cristian_Rodriguez_2025.docx";
-            link.download = "CV_Cristian_Rodriguez_2025.docx";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-          }}
-        >
-          Download CV
-        </Button>
       </div>
 
       <button
@@ -117,21 +101,6 @@ const Navbar = () => {
                 {label}
               </a>
             ))}
-            <button
-              className="text-left text-sm font-semibold text-white rounded-full px-5 py-2 w-fit"
-              style={{ background: "linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%)" }}
-              onClick={() => {
-                const link = document.createElement("a");
-                link.href = "/CV_Cristian_Rodriguez_2025.docx";
-                link.download = "CV_Cristian_Rodriguez_2025.docx";
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setMenuOpen(false);
-              }}
-            >
-              Download CV
-            </button>
           </div>
         </div>
       )}
